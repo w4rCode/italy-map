@@ -217,7 +217,7 @@ const lid=l=>'@'+l.slice(0,4).join('|');
 function acha(id){if(by[id])return by[id];if(typeof id!=='string'||id[0]!=='@')return null;const [n,u,a,o]=id.slice(1).split('|');if(!n||!isFinite(a)||!isFinite(o)||!a||!o)return null;const i=LI[id],l=LUG[i],pv=REG.prov[u];return by[id]={id,n,r:pv?pv[0]:'',pv:pv?pv[1]:'',lat:+a,lon:+o,b:n,x:true,p:[],i,l}}
 const sem=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function procura(q,max=8){q=sem(q.trim());if(!q)return[];const a=[],b=[];
-  for(const c of D.cidades){const s=sem(c.n+' '+c.b);if(s.startsWith(q))a.push([c.id,c.n,c.r]);else if(s.includes(q))b.push([c.id,c.n,c.r])}
+  for(const c of D.cidades){const s=sem(c.n+' '+c.b);if(s.startsWith(q))a.push([c.id,c.n,rot(c)]);else if(s.includes(q))b.push([c.id,c.n,rot(c)])}
   if(q.length>1||a.length<max)for(let i=0;i<LUG.length;i++){const l=LUG[i];if(FEAT[i])continue;if(a.length>=max*3)break;const s=sem(l[0]);if(s.startsWith(q))a.push([lid(l),l[0],(REG.prov[l[1]]||[l[1]])[0]]);else if(b.length<max&&s.includes(q))b.push([lid(l),l[0],(REG.prov[l[1]]||[l[1]])[0]])}
   if(b.length)b.sort((x,y)=>sem(y[1]).split(/[ ,]+/).some(w=>w.startsWith(q))-sem(x[1]).split(/[ ,]+/).some(w=>w.startsWith(q)));
   const pr=x=>(sem(x[1])===q?0:x[0][0]==='@'?2:1);return a.sort((x,y)=>pr(x)-pr(y)).concat(b).slice(0,max)}
@@ -236,7 +236,7 @@ let cena='', ruma=null;
 function pontosCidades(){
   const f=[],o=LUG.map((l,i)=>[i,peso(l)]).sort((a,b)=>b[1]-a[1]);let k=0;
   const poeP=(c,id,n,a,b,z,d,s)=>f.push({type:'Feature',properties:{k:id,n,z,d,s},geometry:{type:'Point',coordinates:[b,a]}});
-  D.cidades.forEach(c=>poeP(REG.cid[c.id][0],c.id,curto(c),c.lat,c.lon,0,1,TOPO.includes(c.id)?-1000+TOPO.indexOf(c.id):-500));
+  D.cidades.forEach(c=>poeP(REG.cid[c.id][0],c.id,curto(c),c.lat,c.lon,c.id==='vaticano'?9.5:0,1,TOPO.includes(c.id)?-1000+TOPO.indexOf(c.id):-500));
   for(const [i] of o){if(FEAT[i])continue;const l=LUG[i];k++;poeP(l[7]<0?i:l[7],lid(l),l[0],l[2],l[3],l[7]>=0?10.5:k<90?5:k<350?6.2:k<1200?7.4:k<3200?8.4:9.4,0,k)}
   return{type:'FeatureCollection',features:f};
 }
@@ -382,7 +382,7 @@ const traz=k=>TR[k]??=pega(KINDS[k]).then(T=>{
 const comsDe=id=>REG.cid[id]||(i=>i==null?[]:[LUG[i][7]<0?i:LUG[i][7]])(LI[id]);
 const nomeCom=i=>FEAT[i]?curto(by[FEAT[i]]):LUG[i][0], idCom=i=>FEAT[i]||lid(LUG[i]);
 const tempo=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')};
-const vezes=n=>n<0?'Frequência: confira no site da empresa':n>=1.5?`Cerca de ${nf(Math.round(n))} por dia`:n>=.9?'1 por dia':`${Math.max(1,Math.round(n*7))} por semana`;
+const vezes=n=>n>=150?'A cada poucos minutos':n<0?'Frequência: confira no site da empresa':n>=1.5?`Cerca de ${nf(Math.round(n))} por dia`:n>=.9?'1 por dia':`${Math.max(1,Math.round(n*7))} por semana`;
 const geo=(T,a,b)=>{const g=T.gm.get(Math.min(a,b)+'-'+Math.max(a,b));if(g)return a<b?g[0]:[...g[0]].reverse();const p=i=>FEAT[i]&&REG.cid[FEAT[i]][0]===i&&FEAT[i]!=='cinqueterre'?[by[FEAT[i]].lon,by[FEAT[i]].lat]:[LUG[i][3],LUG[i][2]];return[p(a),p(b)]};
 const lin=(g,c)=>({type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:g}});
 // distância da parada até o centro da cidade, em km
@@ -461,7 +461,7 @@ const riscaP=(T,p,b,j)=>{let g=[];for(let i=b+1;i<=j;i++){const n=geo(T,p.q[i-1]
   g=[...g.slice(0,m[1]+1),...n.slice(m[2])]}return{ls:[g.map(([o,a])=>[a,o])]}};
 // um trecho da viagem, com estações, frequência e preço
 const passo=x=>{const p=x.p,op=p.T.op[p.o].replace(' (ônibus)',''),tr=p.T.k==='trens',ls=[...x.ls].filter(Boolean),nm=tr&&p.l&&p.l!==op?`${op}, ${p.l}`:op;
-  return`<div class="perna" style="--k:${CORES[tipoL(p)]}"><h3>${tr?'Trem':'Ônibus'} ${esc(nm)}<span>${tempo(x.t)}</span></h3><p>${esc(estacao(p,x.b))} → ${esc(estacao(p,x.j))}</p><small>${vezes(x.n)}${x.n>=1.5&&x.h1>x.h0?`, com saídas de ${hm(x.h0)} a ${hm(x.h1)}`:''}.${!tr&&ls.length?` Linha${ls.length>1?'s':''} ${esc(ls.slice(0,4).join(', '))}${ls.length>4?' e outras':''}.`:''}${p.n<0?' Tempo aproximado.':x.mx>x.t*1.25?` Os mais lentos levam ${tempo(x.mx)}.`:''}</small>${x.outras?.length?`<small>Alguns usam ${esc(x.outras.slice(0,3).join(', '))}.</small>`:''}${[[x.b,'saída'],[x.j,'chegada']].map(([i,n])=>longe(p.T,p.s[i])>5?`<small><b>A parada de ${n} fica a ${kmc(longe(p.T,p.s[i]))} do centro.</b></small>`:'').join('')}${preco(p,x)}</div>`};
+  return`<div class="perna" style="--k:${CORES[tipoL(p)]}"><h3>${op==='Metrô de Roma'?'':tr?'Trem ':'Ônibus '}${esc(nm)}<span>${tempo(x.t)}</span></h3><p>${esc(estacao(p,x.b))} → ${esc(estacao(p,x.j))}</p><small>${vezes(x.n)}${x.n>=1.5&&x.h1>x.h0?`, com saídas de ${hm(x.h0)} a ${hm(x.h1)}`:''}.${!tr&&ls.length?` Linha${ls.length>1?'s':''} ${esc(ls.slice(0,4).join(', '))}${ls.length>4?' e outras':''}.`:''}${p.n<0?' Tempo aproximado.':x.mx>x.t*1.25?` Os mais lentos levam ${tempo(x.mx)}.`:''}</small>${x.outras?.length?`<small>Alguns usam ${esc(x.outras.slice(0,3).join(', '))}.</small>`:''}${[[x.b,'saída'],[x.j,'chegada']].map(([i,n])=>longe(p.T,p.s[i])>5?`<small><b>A parada de ${n} fica a ${kmc(longe(p.T,p.s[i]))} do centro.</b></small>`:'').join('')}${preco(p,x)}</div>`};
 const nota=x=>x.t+semHora(x.p,x.p.q[x.b])*.3+x.f*90;
 // município de um ponto qualquer: o da cidade mais próxima
 const cidadeDe=o=>{let m=1/0,k=0;for(let i=0;i<LUG.length;i++){const l=LUG[i],d=(l[2]-o.lat)**2+((l[3]-o.lon)*.74)**2;if(d<m){m=d;k=i}}if(LUG[k][7]>=0)k=LUG[k][7];return idCom(k)};
@@ -475,12 +475,12 @@ async function vIr(o){if(aba==='transp'&&cena==='daqui')o.da=ruma.de;
   const v=++vez,pto=o.lat!=null,id=pto?cidadeDe(o):o.id,b=acha(id),nome=pto?o.n:curto(b),fim=pto?{lat:o.lat,lon:o.lon}:b;
   if(origem===id&&!pto)origem=id==='roma'?'':'roma';const a=origem?acha(origem):null;
   aba='transp';aperta();cena='ir';ruma={ate:o};modo();via.clearLayers();pontos.clearLayers();alvo.clearLayers();mp=[];abrePainel();
-  mostra(`<button class="volt" id="vir">← ${o.da?'Saindo de '+esc(curto(acha(o.da))):esc(nome)}</button><h1>Como chegar em ${esc(nome)}</h1><label for="cde">Saindo de</label><div class="campo"><input id="cde" type="search" autocomplete="off" placeholder="Escreva a cidade" value="${a?esc(curto(a)):''}"><div class="sug" id="scde" hidden></div></div><div id="res">${a?'<p class="txt" style="margin-top:16px">Procurando o melhor caminho…</p>':''}</div>`);
+  mostra(`<button class="volt" id="vir">← ${o.da?'Saindo de '+esc(curto(acha(o.da))):esc(nome)}</button><h1>Como chegar ${id==='vaticano'&&!pto?'no':'em'} ${esc(nome)}</h1><label for="cde">Saindo de</label><div class="campo"><input id="cde" type="search" autocomplete="off" placeholder="Escreva a cidade" value="${a?esc(curto(a)):''}"><div class="sug" id="scde" hidden></div></div><div id="res">${a?'<p class="txt" style="margin-top:16px">Procurando o melhor caminho…</p>':''}</div>`);
   $('#vir').onclick=()=>{if(o.da)vDaqui(o.da);else if(pto){cidade=cidade||null;lugar(o.volta)}else abre(id)};
   sugere('#cde','#scde',x=>{origem=x;try{localStorage.setItem('mapa-origem',x)}catch{}vIr(o)});
   if(!a){enquadra([[b.lat,b.lon]],{maxZoom:9});return}
   const marca=()=>{for(const [c,n,q] of[[a,curto(a),'A'],[fim,nome,'B']])L.marker([c.lat,c.lon],{icon:icone('p',n,q),title:n,interactive:false}).addTo(via)};
-  const gm=`<a class="bt" target="_blank" rel="noopener" href="${esc(gdir(a.b+(a.pv?' '+a.pv:'')+', Italy',pto?o.lat+','+o.lon:b.b+(b.pv?' '+b.pv:'')+', Italy'))}&travelmode=transit">Abrir no Google Maps</a>`;
+  const gm=`<a class="bt" target="_blank" rel="noopener" href="${esc(gdir(a.b+(a.pv?' '+a.pv:'')+paisDe(a),pto?o.lat+','+o.lon:b.b+(b.pv?' '+b.pv:'')+paisDe(b)))}&travelmode=transit">Abrir no Google Maps</a>`;
   const km=reta(b,fim),ate=pto&&km>.3?`<div class="perna" style="--k:${CORES[3]}"><h3>Do centro de ${esc(curto(b))} até ${esc(nome)}</h3><p>${perto(km)} em linha reta. ${km<1.6?'Dá para ir a pé.':'Vá de ônibus local ou táxi.'}</p></div>`:'';
   const A=comsDe(origem),B=comsDe(id);
   if(A.some(x=>B.includes(x))){risca([{reta:true,ls:[[[a.lat,a.lon],[fim.lat,fim.lon]]]}],false);enquadra([[a.lat,a.lon],[fim.lat,fim.lon]],{padding:[70,70],maxZoom:16});marca();$('#res').innerHTML=(ate||'<p class="go">As duas ficam no mesmo município.</p>')+gm;return}
@@ -490,7 +490,7 @@ async function vIr(o){if(aba==='transp'&&cena==='daqui')o.da=ruma.de;
   if(!ps){const il=[a,b].map(c=>terra(c.lat,c.lon)),sa=(a.r==='Sardenha')!==(b.r==='Sardenha');
     $('#res').innerHTML=`<p class="go">${sa?'A Sardenha é uma ilha: vá de avião ou de balsa.':'Não encontrei trem nem ônibus com horário aberto até aqui.'}</p>${gm}`;risca([{reta:true,ls:[[[a.lat,a.lon],[b.lat,b.lon]]]}],true);marca();return}
   const tot=ps.reduce((s,x)=>s+x.t,0)+25*(ps.length-1),mais=dir.filter(x=>x!==ps[0]).slice(0,8);
-  $('#res').innerHTML=`<div class="res"><strong>${tempo(tot)}</strong><p>${ps.length>1?`Com ${ps.length-1} ${ps.length>2?'trocas':'troca'}, contando 25 minutos em cada uma`:(ps[0].p.T.k==='trens'?'Trem direto':'Ônibus direto')+(ps[0].f?', mas a parada fica longe do centro':'')}</p></div>
+  $('#res').innerHTML=`<div class="res"><strong>${tempo(tot)}</strong><p>${ps.length>1?`Com ${ps.length-1} ${ps.length>2?'trocas':'troca'}, contando 25 minutos em cada uma`:(ps[0].p.T.op[ps[0].p.o]==='Metrô de Roma'?'Metrô direto':ps[0].p.T.k==='trens'?'Trem direto':'Ônibus direto')+(ps[0].f?', mas a parada fica longe do centro':'')}</p></div>
   ${ps.map((x,i)=>(i?`<p class="troca">Troque em ${esc(nomeCom(x.p.q[x.b]))}</p>`:'')+passo(x)).join('')}${ate}${gm}
   ${mais.length?`<details><summary>Outras opções diretas (${mais.length})</summary>${mais.map(passo).join('')}</details>`:''}`;
   const rs=ps.map(x=>({...riscaP(x.p.T,x.p,x.b,x.j),cor:CORES[tipoL(x.p)]}));if(ate)rs.push({reta:true,ls:[[[b.lat,b.lon],[fim.lat,fim.lon]]]});risca(rs,true);marca();
@@ -501,7 +501,7 @@ const ABAS=['cidades','todas','transp','rota','dist'];
 const mostra=(h,topo=true)=>{P.innerHTML=h;if(topo)P.scrollTop=0};
 const aperta=()=>{mostraRota();for(const k of ABAS)$('#t-'+k).setAttribute('aria-pressed',k===aba)};
 const opc=s=>D.cidades.map(c=>`<option value="${c.id}"${c.id===s?' selected':''}>${esc(c.n)}</option>`).join('');
-const linha=(c,x='')=>`<li><button data-c="${c.id}"><b>${esc(c.n)}</b><small>${esc(x||c.r)}</small></button></li>`;
+const linha=(c,x='')=>`<li><button data-c="${c.id}"><b>${esc(c.n)}</b><small>${esc(x||rot(c))}</small></button></li>`;
 function fecha(){cidade=null;atual=null;pontos.clearLayers();alvo.clearLayers();mp=[];vez++}
 
 const NORTE=['Vale de Aosta','Piemonte','Ligúria','Lombardia','Trentino-Alto Ádige','Vêneto','Friul-Veneza Júlia','Emília-Romanha'],CENTRO=['Toscana','Úmbria','Marcas','Lácio'];
@@ -514,14 +514,14 @@ function enche(e,l,n=4,ini=0,nota){const u=document.createElement('ul');u.classN
 let veio='cidades';const voltaA=()=>veio==='todas'?'Todas as cidades':regiao?esc(regiao):'Mapa', visto={topo:0};
 const nomesReg=()=>REG.geo.features.map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt'));
 function vTodas(){
-  veio='todas';const y=visto.topo,f=visto.f||'',nr=visto.r||'',nada=visto.f==null&&!nr,rs=nomesReg().filter(n=>!f||grupoDe(n)===f);
+  veio='todas';const y=visto.topo,f=visto.f||'',nr=visto.r||'',nada=visto.f==null&&!nr,rs=f==='Paises'?[]:nomesReg().filter(n=>!f||grupoDe(n)===f);
   mostra(`<h1>Todas as cidades</h1><p class="txt">Escolha o que quer ver e toque em uma cidade para ir até ela no mapa.</p>
-  <div class="chips" role="group" aria-label="Parte da Itália">${[['','Todas as regiões'],['Norte','Norte'],['Centro','Centro'],['Sul','Sul e ilhas']].map(([k,n])=>`<button data-parte="${k}" aria-pressed="${k===visto.f}">${n}</button>`).join('')}</div>
-  <label for="freg">Região</label><select id="freg"><option value="">${f?'Todas desta parte':visto.f==null?'Escolha uma região':'Todas as 20 regiões'}</option>${rs.map(n=>`<option${n===nr?' selected':''}>${esc(n)}</option>`).join('')}</select>
-  ${nada?'':GRUPOS.map(([g,tt])=>[tt,rs.filter(n=>grupoDe(n)===g&&(!nr||n===nr))]).filter(x=>x[1].length).map(([tt,l])=>`<h2>${tt}</h2>${l.map(n=>`<h3 class="rg2">${esc(n)}</h3><div data-rg="${esc(n)}"></div>`).join('')}`).join('')}`);
+  <div class="chips" role="group" aria-label="Parte da Itália">${[['','Todas as regiões'],['Norte','Norte'],['Centro','Centro'],['Sul','Sul e ilhas'],['Paises','Países']].map(([k,n])=>`<button data-parte="${k}" aria-pressed="${k===visto.f}">${n}</button>`).join('')}</div>
+  ${f==='Paises'?'':`<label for="freg">Região</label><select id="freg"><option value="">${f?'Todas desta parte':visto.f==null?'Escolha uma região':'Todas as 20 regiões'}</option>${rs.map(n=>`<option${n===nr?' selected':''}>${esc(n)}</option>`).join('')}</select>`}
+  ${nada?'':GRUPOS.map(([g,tt])=>[tt,rs.filter(n=>grupoDe(n)===g&&(!nr||n===nr))]).filter(x=>x[1].length).map(([tt,l])=>`<h2>${tt}</h2>${l.map(n=>`<h3 class="rg2">${esc(n)}</h3><div data-rg="${esc(n)}"></div>`).join('')}`).join('')}${nada||nr||(f&&f!=='Paises')?'':`<h2>Países dentro da Itália</h2><ul class="lista">${D.cidades.filter(c=>PAISES.includes(c.r)).map(c=>linha(c,c.id==='vaticano'?'em Roma':'perto de Rimini')).join('')}</ul>`}`);
   P.querySelectorAll('[data-rg]').forEach(e=>{const n=e.dataset.rg;enche(e,daReg(n),10,visto[n],k=>visto[n]=k)});
   P.querySelectorAll('[data-parte]').forEach(b=>b.onclick=()=>{visto.f=b.dataset.parte;visto.r='';visto.topo=0;vTodas();P.querySelector('[data-parte][aria-pressed=true]').focus({preventScroll:true})});
-  $('#freg').onchange=e=>{visto.r=e.target.value;visto.topo=0;vTodas();$('#freg').focus({preventScroll:true})};
+  if($('#freg'))$('#freg').onchange=e=>{visto.r=e.target.value;visto.topo=0;vTodas();$('#freg').focus({preventScroll:true})};
   P.scrollTop=y;
 }
 function vCidades(){
@@ -541,7 +541,8 @@ function vCidades(){
 }
 
 
-const parte=r=>r==='Sicília'||r==='Sardenha'?'Sul, é uma ilha':NORTE.includes(r)?'Norte':CENTRO.includes(r)?'Centro':'Sul';
+const PAISES=['San Marino','Vaticano'], rot=c=>PAISES.includes(c.r)?'País independente':c.r, paisDe=c=>PAISES.includes(c.r)?'':', Italy';
+const parte=r=>PAISES.includes(r)?'Não: é um país independente, cercado por ela':r==='Sicília'||r==='Sardenha'?'Sul, é uma ilha':NORTE.includes(r)?'Norte':CENTRO.includes(r)?'Centro':'Sul';
 const mor=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+(n<2e6?' milhão de':' milhões de'):n>=1e4?nf(Math.round(n/1e3))+' mil':nf(n);
 const arq=([k,i])=>k.endsWith('/capa')?`img/f-${k.split('/')[0]}.jpg`:`img/foto/${k.replace('/','-')}-${i}.jpg`;
 // cidade: capa, duas fotos dela e uma de cada ponto turístico até fechar 6
@@ -558,7 +559,7 @@ let gk,gi;const grande=(k,i)=>{const f=fotosDe(k);gk=k;gi=(i+f.length)%f.length;
 let gx=null;$('#gimg').onpointerdown=e=>gx=e.clientX;$('#gimg').onpointerup=e=>{if(gx!==null&&Math.abs(e.clientX-gx)>40)grande(gk,gi+(e.clientX<gx?1:-1));gx=null};$('#gimg').onpointercancel=()=>gx=null;
 $('#gde').onkeydown=e=>{if(e.key==='ArrowRight')grande(gk,gi+1);if(e.key==='ArrowLeft')grande(gk,gi-1)};
 $('#gant').onclick=()=>grande(gk,gi-1);$('#gpro').onclick=()=>grande(gk,gi+1);$('#gfec').onclick=()=>$('#gde').close();$('#gde').onclick=e=>{if(e.target===$('#gde'))$('#gde').close()};
-const gmaps=(c,p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p?(p.q||p.n)+', '+c.b+', Italy':c.b+(c.x?' '+c.pv:'')+', Italy');
+const gmaps=(c,p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p?(p.q||p.n)+', '+c.b+paisDe(c):c.b+(c.x?' '+c.pv:'')+paisDe(c));
 const naRota=id=>rota.some(r=>r[0]===id);
 const poe=id=>{const a=rota.at(-1)?.[0];if(a===id)return;rota.push([id,!a?'':trem(a,id)?'trem':estrada(acha(a),acha(id))?'ônibus':'voo']);guarda();pinos()};
 let avisoT=0;const avisa=m=>{const e=$('#aviso');e.textContent=m;e.classList.add('on');clearTimeout(avisoT);avisoT=setTimeout(()=>e.classList.remove('on'),2600)};
@@ -582,7 +583,7 @@ function abre(id,ponto){
   if(c.x){const l=c.l,ii=l?(l[7]<0?c.i:l[7]):-1,pai=l&&l[7]>=0?LUG[l[7]]:null;
     const pinta=(w,fim)=>{const at=ATR[ii]||[];mostra(`<button class="volt" data-v="1">← ${voltaA()}</button><h1>${esc(c.n)}</h1><p class="rg">${esc(c.r)}${c.pv&&c.pv!==c.n?', província de '+esc(c.pv):''}</p>${fotoW(w,c.n)}
     ${w?.t?`<p class="txt res0">${esc(w.t)}</p>`:fim?'':'<p class="txt res0">Buscando informações…</p>'}
-    <dl class="fi">${pai?`<div><dt>Município</dt><dd>Fica em ${esc(pai[0])}</dd></div>`:''}<div><dt>Parte do país</dt><dd>${parte(c.r)}</dd></div>${l&&l[4]?`<div><dt>Tamanho</dt><dd>${l[5]?nf(l[5])+' km² e ':''}${mor(l[4])} moradores</dd></div>`:''}${l&&l[6]?`<div><dt>Altitude</dt><dd>${nf(l[6])} m</dd></div>`:''}</dl>
+    <dl class="fi">${pai?`<div><dt>Município</dt><dd>Fica em ${esc(pai[0])}</dd></div>`:''}<div><dt>${PAISES.includes(c.r)?'Faz parte da Itália?':'Parte do país'}</dt><dd>${parte(c.r)}</dd></div>${l&&l[4]?`<div><dt>Tamanho</dt><dd>${l[5]?nf(l[5])+' km² e ':''}${mor(l[4])} moradores</dd></div>`:''}${l&&l[6]?`<div><dt>Altitude</dt><dd>${nf(l[6])} m</dd></div>`:''}</dl>
     ${levar}
     ${at.length?`<h2>O que ver</h2><ul class="lista pt">${at.map((p,i)=>`<li><button data-at="${i}"><i>${i+1}</i><span><b>${esc(p[0])}</b><em>${esc(p[1])}</em></span><small>${perto(reta(c,{lat:p[2],lon:p[3]}))}</small></button></li>`).join('')}</ul>`:''}
     <h2>Mais perto daqui</h2><ul class="lista">${D.cidades.map(v=>[v,reta(c,v)]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(([v,k])=>linha(v,nf(Math.round(k))+' km em linha reta')).join('')}</ul>
@@ -597,14 +598,14 @@ function abre(id,ponto){
     c.p.forEach((p,i)=>{const m=L.marker([p.lat,p.lon],{icon:icone('p',p.n,i+1),title:p.n,alt:p.n,zIndexOffset:1000}).addTo(pontos).on('click',()=>foca(i));m.ponto=1;m.i=i;mp.push(m)})}
   mp.forEach(x=>x.getElement()?.classList.remove('on'));
   const vs=(D.viz[id]||[]).map(v=>[by[v],trem(id,v)]).sort((a,b)=>a[1].km-b[1].km);
-  mostra(`<button class="volt" data-v="1">← ${voltaA()}</button><h1>${esc(c.n)}</h1><p class="rg">${esc(c.r)}</p>
+  mostra(`<button class="volt" data-v="1">← ${voltaA()}</button><h1>${esc(c.n)}</h1><p class="rg">${esc(rot(c))}</p>
   ${galeria(id+'/c')}
   <p class="txt res0">${esc(c.z)}</p>
-  <dl class="fi"><div><dt>Onde fica</dt><dd>${esc(c.o)}</dd></div><div><dt>Parte do país</dt><dd>${parte(c.r)}</dd></div><div><dt>Tamanho</dt><dd>${nf(c.a)} km²${c.h?` e ${mor(c.h)} moradores, no município inteiro`:', somando as cinco vilas e a costa'}</dd></div></dl>
+  <dl class="fi"><div><dt>Onde fica</dt><dd>${esc(c.o)}</dd></div><div><dt>${PAISES.includes(c.r)?'Faz parte da Itália?':'Parte do país'}</dt><dd>${parte(c.r)}</dd></div><div><dt>Tamanho</dt><dd>${nf(c.a)} km²${c.h?PAISES.includes(c.r)?` e cerca de ${mor(c.h)} moradores, no país inteiro`:` e ${mor(c.h)} moradores, no município inteiro`:', somando as cinco vilas e a costa'}</dd></div></dl>
   <p class="go"><b>Como chegar:</b> ${esc(c.t)}</p>${levar}
   <h2>Pontos turísticos</h2><p class="txt">Clique para ver as fotos e chegar perto no mapa.</p>
   <ul class="lista pt">${c.p.map((p,i)=>`<li><button data-p="${i}"><i>${i+1}</i><span><b>${esc(p.n)}</b><em>${esc(p.d)}</em></span><small>${perto(reta(c,p))}</small></button></li>`).join('')}</ul>
-  <h2>Próximas cidades na linha</h2><ul class="lista">${vs.map(([v,t])=>linha(v,nf(t.km)+' km de trem')).join('')}</ul>
+  ${vs.length?`<h2>Próximas cidades na linha</h2><ul class="lista">${vs.map(([v,t])=>linha(v,nf(t.km)+' km de trem')).join('')}</ul>`:`<h2>Mais perto daqui</h2><ul class="lista">${D.cidades.filter(v=>v!==c).map(v=>[v,reta(c,v)]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(([v,k])=>linha(v,nf(Math.round(k))+' km em linha reta')).join('')}</ul>`}
   <button class="bt v" id="medir">Medir distância daqui</button>
   `);
   
@@ -722,8 +723,8 @@ async function tempoDe(a,b,m){
   if(m==='balsa')return{q:'de balsa'};
   const A=comsDe(a),B=comsDe(b);if(A.some(x=>B.includes(x)))return{perto:1};
   const X=await juntos(),so=m==='trem'?X.slice(0,1):m==='ônibus'?X.slice(1):X;let {ps}=melhorCaminho(so,A,B);if(!ps&&so!==X)ps=melhorCaminho(X,A,B).ps;if(!ps)return{};
-  const tr=ps.some(x=>x.p.T.k==='trens'),on=ps.some(x=>x.p.T.k!=='trens');
-  return{m:Math.round(ps.reduce((s,x)=>s+x.t,0)+25*(ps.length-1)),q:tr&&on?'de trem e ônibus':tr?'de trem':'de ônibus',modo:tr?'trem':'ônibus'};
+  const met=ps.every(x=>x.p.T.op[x.p.o]==='Metrô de Roma'),tr=ps.some(x=>x.p.T.k==='trens'),on=ps.some(x=>x.p.T.k!=='trens');
+  return{m:Math.round(ps.reduce((s,x)=>s+x.t,0)+25*(ps.length-1)),q:met?'de metrô':tr&&on?'de trem e ônibus':tr?'de trem':'de ônibus',modo:tr?'trem':'ônibus'};
 }
 const legenda=i=>{const x=IT.get(chT(i)),e=tre(rota[i-1][0],rota[i][0],rota[i][1]||'trem');return nf(e.km)+' km'+(!x?' · vendo o tempo…':x.m?` · ${x.ap?'cerca de ':''}${tempo(x.m)} ${x.q}`:x.perto?'':x.q?' · '+x.q:' · sem horário')};
 const somaRota=()=>{let km=0,m=0,falta=false;for(let i=1;i<rota.length;i++){const x=IT.get(chT(i));km+=tre(rota[i-1][0],rota[i][0],rota[i][1]||'trem').km;if(x?.m)m+=x.m;else if(!x?.perto)falta=true}return{km,m,falta}};
@@ -846,7 +847,7 @@ RL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RL.cla
   new ResizeObserver(ajeita).observe(map.getContainer())}
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261226-9',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
+const VERSAO='20261227-1',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
 fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+(HASH0||location.hash))}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
