@@ -117,7 +117,7 @@ select option{background:#1C2430;color:#E6E0D6}
 .rl button{min-height:42px;border:0;border-radius:10px;background-color:transparent;color:inherit;font:600 14px/1.2 Figtree,sans-serif;text-align:left}.rl li>button:first-child{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px}
 .rl i{width:24px;height:24px;border-radius:50%;background:#8A5A2B;color:#fff;font:700 12px/24px Figtree,sans-serif;text-align:center}.rl .tira{text-align:center;font-size:18px}
 .rl li.tr{display:block;margin:0 8px 0 19px;padding:3px 0 3px 21px;border-left:2px solid #8A5A2B;font-size:13px;line-height:1.35;color:#cfc7b8}.rl .tot{margin:0;padding:9px 14px 11px;border-top:1px solid #ffffff26;font-size:13px;font-weight:700}
-.suges{margin-top:22px;padding:16px 18px 18px;border-radius:16px;background:#1C2430;color:#E6E0D6}.suges h2{margin:0 0 6px}.suges li{display:flex;gap:10px;align-items:center;padding:5px 0}.suges ol{margin-top:10px}.suges i{width:26px;height:26px;flex:none;border-radius:50%;background:#4B1E23;color:#fff;font:700 14px/26px Figtree,sans-serif;text-align:center}.suges .muda{font-weight:700}.suges .muda i{background:#8A5A2B}
+.suges{margin-top:22px;padding:16px 18px 18px;border-radius:16px;background:#1C2430;color:#E6E0D6}.suges h2{margin:0 0 6px}.suges h3{margin:16px 0 4px;font-size:16px}.suges ul{list-style:disc;padding-left:20px}.suges ul li{padding:4px 0;line-height:1.45}.suges ul li::marker{color:#c98a4b}.suges ol li{display:flex;gap:10px;align-items:center;padding:5px 0}.suges ol{margin-top:10px}.suges i{width:26px;height:26px;flex:none;border-radius:50%;background:#4B1E23;color:#fff;font:700 14px/26px Figtree,sans-serif;text-align:center}.suges .muda{font-weight:700}.suges .muda i{background:#8A5A2B}
 .pe{grid-template-columns:auto minmax(0,1fr)}.pe b{text-align:right;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 /* mapa */
@@ -503,12 +503,12 @@ function enche(e,l,n=4,ini=0,nota){const u=document.createElement('ul');u.classN
 let veio='cidades';const voltaA=()=>veio==='todas'?'Todas as cidades':regiao?esc(regiao):'Mapa', visto={topo:0};
 const nomesReg=()=>REG.geo.features.map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt'));
 function vTodas(){
-  veio='todas';const y=visto.topo,f=visto.f||'',nr=visto.r||'',rs=nomesReg().filter(n=>!f||grupoDe(n)===f);
+  veio='todas';const y=visto.topo,f=visto.f||'',nr=visto.r||'',nada=visto.f==null&&!nr,rs=nomesReg().filter(n=>!f||grupoDe(n)===f);
   mostra(`<h1>Todas as cidades</h1><p class="txt">Escolha o que quer ver e toque em uma cidade para ir até ela no mapa.</p>
-  <div class="chips" role="group" aria-label="Parte da Itália">${[['','Tudo'],['Norte','Norte'],['Centro','Centro'],['Sul','Sul e ilhas']].map(([k,n])=>`<button data-parte="${k}" aria-pressed="${k===f}">${n}</button>`).join('')}</div>
-  <label for="freg">Região</label><select id="freg"><option value="">${f?'Todas desta parte':'Todas as 20 regiões'}</option>${rs.map(n=>`<option${n===nr?' selected':''}>${esc(n)}</option>`).join('')}</select>
-  ${GRUPOS.map(([g,tt])=>[tt,rs.filter(n=>grupoDe(n)===g&&(!nr||n===nr))]).filter(x=>x[1].length).map(([tt,l])=>`<h2>${tt}</h2>${l.map(n=>`<h3 class="rg2">${esc(n)}</h3><div data-rg="${esc(n)}"></div>`).join('')}`).join('')}`);
-  P.querySelectorAll('[data-rg]').forEach(e=>{const n=e.dataset.rg;enche(e,daReg(n),4,visto[n],k=>visto[n]=k)});
+  <div class="chips" role="group" aria-label="Parte da Itália">${[['','Todas as regiões'],['Norte','Norte'],['Centro','Centro'],['Sul','Sul e ilhas']].map(([k,n])=>`<button data-parte="${k}" aria-pressed="${k===visto.f}">${n}</button>`).join('')}</div>
+  <label for="freg">Região</label><select id="freg"><option value="">${f?'Todas desta parte':visto.f==null?'Escolha uma região':'Todas as 20 regiões'}</option>${rs.map(n=>`<option${n===nr?' selected':''}>${esc(n)}</option>`).join('')}</select>
+  ${nada?'':GRUPOS.map(([g,tt])=>[tt,rs.filter(n=>grupoDe(n)===g&&(!nr||n===nr))]).filter(x=>x[1].length).map(([tt,l])=>`<h2>${tt}</h2>${l.map(n=>`<h3 class="rg2">${esc(n)}</h3><div data-rg="${esc(n)}"></div>`).join('')}`).join('')}`);
+  P.querySelectorAll('[data-rg]').forEach(e=>{const n=e.dataset.rg;enche(e,daReg(n),10,visto[n],k=>visto[n]=k)});
   P.querySelectorAll('[data-parte]').forEach(b=>b.onclick=()=>{visto.f=b.dataset.parte;visto.r='';visto.topo=0;vTodas();P.querySelector('[data-parte][aria-pressed=true]').focus({preventScroll:true})});
   $('#freg').onchange=e=>{visto.r=e.target.value;visto.topo=0;vTodas();$('#freg').focus({preventScroll:true})};
   P.scrollTop=y;
@@ -624,7 +624,7 @@ function vRota(ajusta){
   ${calc&&rota.length>1?`<section id="resumo"><h2>Distância da rota</h2><div class="res"><strong>${nf(tot)} km</strong><p>${rota.length} paradas, ${ts.length} ${ts.length>1?'trechos':'trecho'}</p><p data-th></p></div>
   <table><tbody>${ts.map((t,i)=>`<tr><td>${esc(curto(acha(rota[i][0])))} → ${esc(curto(acha(rota[i+1][0])))}<small>${esc(t.como)}</small></td><td>${nf(t.km)} km</td></tr>`).join('')}</tbody><tfoot>${Object.keys(por).length>1?Object.entries(por).map(([g,k])=>`<tr><td>${g==='estrada'?'Por estrada':'De '+esc(g==='voo'?'avião':g)}</td><td>${nf(k)} km</td></tr>`).join(''):''}<tr><td>Total</td><td>${nf(tot)} km</td></tr></tfoot></table>
   <button class="bt" id="copia">Copiar a lista</button><p class="txt" style="font-size:14px;margin-top:10px">Os km por estrada são aproximados.</p></section>`:''}
-  ${rota.length?'<button class="bt v" id="limpa">Começar do zero</button>':''}<p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p>`,ajusta!==false);tempos();
+  ${rota.length?'<button class="bt v" id="limpa">Começar do zero</button>':''}<p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p>`,ajusta!==false);tempos().then(comparaTempo);
   const sug=()=>{const l=procura($('#nova').value);$('#sug').hidden=!l.length;$('#sug').innerHTML=l.map(o=>`<button data-a="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')};
   $('#nova').oninput=sug;$('#nova').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sug button')?.click()}};
   const lig=(s,f)=>{const e=$(s);if(e)e.onclick=f};
@@ -670,8 +670,26 @@ function melhorOrdem(){
 }
 const linhaReta=l=>l.slice(1).reduce((s,x,i)=>s+reta(acha(l[i]),acha(x)),0);
 const usaOrdem=l=>{rota=l.map((id,i)=>[id,!i?'':trem(l[i-1],id)?'trem':estrada(acha(l[i-1]),acha(id))?'ônibus':'voo'])};
-const sugestao=()=>{const l=melhorOrdem();if(!l)return'';const eu=rota.map(x=>x[0]),a=linhaReta(eu),b=linhaReta(l),ok=b>a*.98-1;
-  return`<section class="suges"><h2>Sua sugestão</h2>${ok?'<p>Sua ordem já faz sentido no mapa. Pode deixar assim.</p>':`<p>Esta ordem evita idas e voltas e corta cerca de ${nf(Math.round((a-b)/10)*10||10)} km em linha reta.</p><ol>${l.map((id,i)=>`<li${eu[i]===id?'':' class="muda"'}><i>${i+1}</i>${esc(curto(acha(id)))}</li>`).join('')}</ol><button class="bt" id="ordena">Usar esta ordem</button>`}</section>`};
+const dezena=k=>nf(Math.max(10,Math.round(k/10)*10)), modoPadrao=(a,b)=>trem(a,b)||estrada(acha(a),acha(b))?'*':'voo';
+// motivos tirados do mapa: o trecho longo que sai e as cidades que ficam no caminho
+function porques(eu,l,a,b){
+  const d=(x,y)=>reta(acha(x),acha(y)),n=x=>esc(curto(acha(x))),tem=(o,x,y)=>o.some((z,i)=>i&&((o[i-1]===x&&z===y)||(o[i-1]===y&&z===x))),o=[];
+  const sai=eu.slice(1).map((x,i)=>[eu[i],x]).filter(([x,y])=>x!==y&&!tem(l,x,y)).sort((x,y)=>d(...y)-d(...x))[0];
+  if(sai)o.push(`Na sua ordem, você iria de ${n(sai[0])} a ${n(sai[1])}, cerca de ${dezena(d(...sai))} km em linha reta. Na alternativa, você não precisa fazer esse trecho.`);
+  const meio=[];for(let i=1;i<l.length-1;i++){const [p,x,s]=[l[i-1],l[i],l[i+1]],ps=d(p,s),ex=d(p,x)+d(x,s)-ps,j=eu.indexOf(x);if(ps>60&&ex<ps*.25&&!(eu[j-1]===p&&eu[j+1]===s))meio.push([ex/ps,p,x,s])}
+  meio.sort((x,y)=>x[0]-y[0]).slice(0,2).forEach(([,p,x,s])=>o.push(`${n(x)} fica no caminho entre ${n(p)} e ${n(s)}, então dá para parar lá sem precisar voltar depois.`));
+  if(!meio.length){const v=l.slice(1).map((x,i)=>[l[i],x]).filter(([x,y])=>!tem(eu,x,y)).sort((x,y)=>d(...x)-d(...y))[0];if(v)o.push(`${n(v[0])} e ${n(v[1])} ficam a cerca de ${dezena(d(...v))} km uma da outra, então faz sentido visitar as duas em seguida.`)}
+  o.push(`O caminho todo cai de ${dezena(a)} para ${dezena(b)} km em linha reta.`);return o}
+const sugestao=()=>{const l=melhorOrdem();if(!l)return'';const eu=rota.map(x=>x[0]),a=linhaReta(eu),b=linhaReta(l);
+  if(b>a*.98-1)return'<section class="suges"><h2>Sua ordem já está boa</h2><p>Não achei um caminho mais curto entre essas cidades começando pela primeira.</p></section>';
+  return`<section class="suges"><h2>Uma alternativa mais inteligente</h2><ol>${l.map((id,i)=>`<li${eu[i]===id?'':' class="muda"'}><i>${i+1}</i>${esc(curto(acha(id)))}</li>`).join('')}</ol><h3>Por que esta ordem?</h3><ul>${porques(eu,l,a,b).map(x=>`<li>${x}</li>`).join('')}<li id="alt">Comparando o tempo de viagem…</li></ul><button class="bt" id="ordena">Usar esta ordem</button></section>`};
+// compara o tempo real das duas ordens
+let vezA=0;async function comparaTempo(){
+  const v=++vezA,l=melhorOrdem();if(!l||!$('#alt'))return;let m=0,falta=false;
+  for(let i=1;i<l.length;i++){const q=modoPadrao(l[i-1],l[i]),k=l[i-1]+'|'+l[i]+'|'+q;let x=IT.get(k);if(!x){await new Promise(f=>setTimeout(f,30));if(v!==vezA)return;try{x=await tempoDe(l[i-1],l[i],q);IT.set(k,x)}catch{}if(v!==vezA)return}if(x?.m)m+=x.m;else if(!x?.perto)falta=true}
+  const e=$('#alt'),s=somaRota();if(!e)return;if(falta||s.falta){e.remove();return}
+  const dif=s.m-m;e.textContent=dif>=10?`O tempo em viagem cai de ${tempo(s.m)} para ${tempo(m)}.`:dif>-10?`O tempo em viagem fica quase igual, cerca de ${tempo(m)}.`:`Atenção: o caminho é mais curto, mas o tempo em viagem sobe de ${tempo(s.m)} para ${tempo(m)} por causa das ligações de trem e ônibus.`;
+}
 const muda=()=>{guarda();pinos();const y=P.scrollTop;vRota(false);P.scrollTop=y;const ls=via.getLayers();if(ls.length)enquadra(L.featureGroup(ls).getBounds(),{padding:[46,46],maxZoom:11})};
 
 function vDist(){
@@ -716,7 +734,7 @@ const Volta=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','volta-m'),
 const Lista=L.Control.extend({onAdd(){const d=L.DomUtil.create('details','rl');d.id='rl';d.open=innerWidth>820;d.hidden=true;d.innerHTML='<summary>Minha rota</summary><ol></ol>';L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fora)tiraDaRota(b.dataset.fora);else abre(b.dataset.id)});return d}});new Lista({position:'topleft'}).addTo(map);
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261226-6';
+const VERSAO='20261226-7';
 fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
