@@ -123,7 +123,8 @@ nav .qt,.rl .qt{display:inline-block;font:inherit;padding:0 5px;border-radius:10
 .rl i{width:24px;height:24px;border-radius:50%;background:#8A5A2B;color:#fff;font:700 12px/24px Figtree,sans-serif;text-align:center}.rl .tira{text-align:center;font-size:18px}
 .rl li.tr{display:block;margin:0 8px 0 19px;padding:3px 0 3px 21px;border-left:2px solid #8A5A2B;font-size:13px;line-height:1.35;color:#cfc7b8}.rl .tot{margin:0;padding:9px 14px 11px;border-top:1px solid #ffffff26;font-size:13px;font-weight:700}
 .mini{display:block;width:84px;height:64px;border-radius:10px;overflow:hidden;background:var(--line)}.mini:empty{background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A5A2B' stroke-width='1.6'%3E%3Cpath d='M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.500' r='2.500'/%3E%3C/svg%3E") center/26px no-repeat}.mini img{display:block;width:100%;height:100%;object-fit:cover}.lista.cf button{grid-template-columns:84px minmax(0,1fr) auto}
-#prontos{margin-top:34px}.rots{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:18px}.rots>li{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.rots>li>img{display:block;width:100%;height:150px;object-fit:cover;background:var(--line)}.rots .cp{padding:16px 18px 18px}.rots h3{margin:0;font-size:20px;line-height:1.25}.rots .txt{margin-top:8px}.cam2{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}.val{margin:12px 0 0}.val b{font-size:24px}.val small{display:block;font-size:14px;color:var(--soft);margin-top:2px}.rots details{margin-top:8px}.rots summary{min-height:44px;line-height:44px;font-weight:700;color:var(--pink);cursor:pointer}.dd{list-style:none;margin:4px 0 14px;padding:0}.dd li{padding:9px 0;border-bottom:1px solid var(--line)}.dd b,.dd span{display:block}.dd span{font-size:15px;line-height:1.45;color:var(--soft);margin-top:2px}.rots td:last-child{white-space:nowrap}
+.atalhos{display:flex;flex-wrap:wrap;gap:0 22px;margin:8px 0 0}.atalhos .volt{text-decoration:underline;text-underline-offset:4px}.atalhos [hidden]{display:none}
+#prontos{margin-top:16px}.parte2 button{min-height:48px;padding:0 20px}.rots{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:18px}.rots>li{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}.rots>li>img{display:block;width:100%;height:150px;object-fit:cover;background:var(--line)}.rots .cp{padding:16px 18px 18px}.rots h3{margin:0;font-size:20px;line-height:1.25}.rots .txt{margin-top:8px}.cam2{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--soft)}.val{margin:12px 0 0}.val b{font-size:24px}.val small{display:block;font-size:14px;color:var(--soft);margin-top:2px}.rots details{margin-top:8px}.rots summary{min-height:44px;line-height:44px;font-weight:700;color:var(--pink);cursor:pointer}.dd{list-style:none;margin:4px 0 14px;padding:0}.dd li{padding:9px 0;border-bottom:1px solid var(--line)}.dd b,.dd span{display:block}.dd span{font-size:15px;line-height:1.45;color:var(--soft);margin-top:2px}.rots td:last-child{white-space:nowrap}
 .cam{list-style:none;margin:6px 0 0;padding:0}.cam li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;padding:12px 0;border-bottom:1px solid var(--line)}.cam b,.cam small{display:block}.cam small{margin-top:2px;font-size:14px;line-height:1.4;color:var(--soft)}.cam .ct>div{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}.cam button,.cam a{min-height:40px;padding:0;border:0;background:none;color:var(--pink);font:700 14px/40px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .bt:disabled{opacity:.7;cursor:wait}.comp h2{margin-bottom:0}
 .suges{margin-top:22px;padding:16px 18px 18px;border-radius:16px;background:#1C2430;color:#E6E0D6}.suges h2{margin:0 0 6px}.suges h3{margin:16px 0 4px;font-size:16px}.suges ul{list-style:disc;padding-left:20px}.suges ul li{padding:4px 0;line-height:1.45}.suges ul li::marker{color:#c98a4b}.suges ol li{display:flex;gap:10px;align-items:center;padding:5px 0}.suges ol{margin-top:10px}.suges i{width:26px;height:26px;flex:none;border-radius:50%;background:#4B1E23;color:#fff;font:700 14px/26px Figtree,sans-serif;text-align:center}.suges .muda{font-weight:700}.suges .muda i{background:#8A5A2B}
@@ -521,11 +522,14 @@ let veio='cidades';const voltaA=()=>veio==='rota'?'Minha rota':veio==='todas'?'T
 const nomesReg=()=>REG.geo.features.map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt'));
 function vTodas(){
   veio='todas';const y=visto.topo,f=visto.f||'',nr=visto.r||'',nada=visto.f==null&&!nr,rs=f==='Paises'?[]:nomesReg().filter(n=>!f||grupoDe(n)===f);
-  mostra(`<h1>Todas as cidades</h1><p class="txt">Escolha o que quer ver e toque em uma cidade para ir até ela no mapa.</p>
+  const qual=`<div class="chips parte2" role="group" aria-label="O que mostrar">${[['','Cidades'],['1','Roteiros prontos']].map(([k,n])=>`<button data-qual="${k}" aria-pressed="${!!k===!!visto.rt}">${n}</button>`).join('')}</div>`;
+  const ligaQual=()=>P.querySelectorAll('[data-qual]').forEach(b=>b.onclick=()=>{visto.rt=!!b.dataset.qual;visto.topo=0;vTodas();P.querySelector('[data-qual][aria-pressed=true]').focus({preventScroll:true})});
+  if(visto.rt){mostra(`<h1>Todas as cidades</h1>${qual}<section id="prontos"></section>`);ligaQual();const v=vez;prontos().then(()=>{if(v===vez&&$('#prontos'))P.scrollTop=y});return}
+  mostra(`<h1>Todas as cidades</h1>${qual}<p class="txt" style="margin-top:16px">Escolha o que quer ver e toque em uma cidade para ir até ela no mapa.</p>
   <div class="chips" role="group" aria-label="Parte da Itália">${[['','Todas as regiões'],['Norte','Norte'],['Centro','Centro'],['Sul','Sul e ilhas'],['Paises','Países']].map(([k,n])=>`<button data-parte="${k}" aria-pressed="${k===visto.f}">${n}</button>`).join('')}</div>
   ${f==='Paises'?'':`<label for="freg">Região</label><select id="freg"><option value="">${f?'Todas desta parte':visto.f==null?'Escolha uma região':'Todas as 20 regiões'}</option>${rs.map(n=>`<option${n===nr?' selected':''}>${esc(n)}</option>`).join('')}</select>`}
   ${nada?'':GRUPOS.map(([g,tt])=>[tt,rs.filter(n=>grupoDe(n)===g&&(!nr||n===nr))]).filter(x=>x[1].length).map(([tt,l])=>`<h2>${tt}</h2>${l.map(n=>`<h3 class="rg2">${esc(n)}</h3><div data-rg="${esc(n)}"></div>`).join('')}`).join('')}${nada||nr||(f&&f!=='Paises')?'':`<h2>Países dentro da Itália</h2><ul class="lista">${D.cidades.filter(c=>PAISES.includes(c.r)).map(c=>linha(c,c.id==='vaticano'?'em Roma':'perto de Rimini')).join('')}</ul>`}`);
-  P.querySelectorAll('[data-rg]').forEach(e=>{const n=e.dataset.rg;enche(e,daReg(n),10,visto[n],k=>visto[n]=k)});
+  ligaQual();P.querySelectorAll('[data-rg]').forEach(e=>{const n=e.dataset.rg;enche(e,daReg(n),10,visto[n],k=>visto[n]=k)});
   P.querySelectorAll('[data-parte]').forEach(b=>b.onclick=()=>{visto.f=b.dataset.parte;visto.r='';visto.topo=0;vTodas();P.querySelector('[data-parte][aria-pressed=true]').focus({preventScroll:true})});
   if($('#freg'))$('#freg').onchange=e=>{visto.r=e.target.value;visto.topo=0;vTodas();$('#freg').focus({preventScroll:true})};
   P.scrollTop=y;
@@ -682,41 +686,42 @@ function vRota(ajusta){
   const ts=rota.slice(1).map((r,i)=>tre(rota[i][0],r[0],r[1]||'trem')), tot=ts.reduce((s,t)=>s+t.km,0), por={};
   ts.forEach(t=>por[t.g]=(por[t.g]||0)+t.km);
   mostra(`<h1>Minha rota</h1>${rotaAntes()?'<button class="bt v" id="antes">Voltar para a rota que eu tinha</button>':''}${sugestao()}<label for="nova">Adicionar cidade</label><input id="nova" type="search" autocomplete="off" placeholder="Qualquer cidade da Itália"><div class="sug" id="sug" hidden></div>
-  ${rota.length?'<button class="volt" id="irprontos">Ver roteiros prontos</button>':''}
+  ${rota.length?'<p class="atalhos"><button class="volt" id="ircam" hidden></button></p>':'<p class="atalhos" style="margin-top:14px"><button class="volt" id="irprontos">Ver roteiros prontos</button></p>'}
   ${rota.length?`<ol class="rota" style="margin-top:14px">${rota.map((r,i)=>{const c=acha(r[0]);return`<li>${i?`<div class="pe"><span class="md"><select id="modo-${i}" data-m="${i}" aria-label="Como ir até ${esc(c.n)}">${MODOS.map(m=>`<option value="${m}"${m===r[1]?' selected':''}>${EMO[m]} ${m==='voo'?'avião':m}</option>`).join('')}</select><span aria-hidden="true">${icoT(MODOS.includes(r[1])?r[1]:'trem')}${r[1]==='voo'?'avião':MODOS.includes(r[1])?r[1]:'trem'}</span></span><b data-tr="${i}"></b></div>`:''}<div class="pa"><i>${i+1}</i><button class="n" data-c="${esc(c.id)}">${esc(curto(c))}</button><button class="ic" data-s="${i}" aria-label="Subir ${esc(c.n)}"${i?'':' disabled'}>↑</button><button class="ic" data-b="${i}" aria-label="Descer ${esc(c.n)}"${i<rota.length-1?'':' disabled'}>↓</button><button class="ic" data-x="${i}" aria-label="Tirar ${esc(c.n)}">×</button></div></li>`}).join('')}</ol>`:'<p class="txt" style="margin-top:16px">Sua rota está vazia. Escreva o nome da primeira cidade ali em cima.</p>'}
-  ${rota.length>1?`<section id="cam"></section>`:rota.length?'<p class="txt" style="margin-top:14px">Adicione mais uma cidade para ver a distância e o tempo.</p>':''}
+  ${rota.length>1?`<section id="cam"></section>`:rota.length?'<p class="txt" style="margin-top:14px">Adicione mais uma cidade para ver a distância, o tempo e as sugestões no caminho.</p>':''}
   ${rota.length>1?`<section id="resumo"><h2>Distância da rota</h2><div class="res"><strong>${nf(tot)} km</strong><p>${rota.length} paradas, ${ts.length} ${ts.length>1?'trechos':'trecho'}</p><p data-th></p></div>
   <table><tbody>${ts.map((t,i)=>`<tr><td>${esc(curto(acha(rota[i][0])))} → ${esc(curto(acha(rota[i+1][0])))}<small>${esc(t.como)}</small></td><td>${nf(t.km)} km</td></tr>`).join('')}</tbody><tfoot>${Object.keys(por).length>1?Object.entries(por).map(([g,k])=>`<tr><td>${g==='estrada'?'Por estrada':'De '+esc(g==='voo'?'avião':g)}</td><td>${nf(k)} km</td></tr>`).join(''):''}<tr><td>Total</td><td>${nf(tot)} km</td></tr></tfoot></table>
   <button class="bt" id="copia">Copiar a lista</button><p class="txt" style="font-size:14px;margin-top:10px">Os km por estrada são aproximados.</p></section>`:''}
     ${rota.length>1?`<section class="comp"><h2>Compartilhar a rota</h2><button class="bt" id="pdf">Baixar PDF</button><button class="bt v" id="link">Compartilhar link</button></section>`:''}
-  ${rota.length?'<button class="bt v" id="limpa">Começar do zero</button>':''}<p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p><section id="prontos"></section>`,ajusta!==false);prontos();tempos().then(comparaTempo);
+  ${rota.length?'<button class="bt v" id="limpa">Começar do zero</button>':''}<p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p>`,ajusta!==false);tempos().then(comparaTempo);
   const sug=()=>{const l=procura($('#nova').value);$('#sug').hidden=!l.length;$('#sug').innerHTML=l.map(o=>`<button data-a="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')};
   $('#nova').oninput=sug;$('#nova').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sug button')?.click()}};
   const lig=(s,f)=>{const e=$(s);if(e)e.onclick=f};
   lig('#ordena',()=>{usaOrdem(melhorOrdem());muda();P.scrollTop=0;avisa('Rota reorganizada')});
   lig('#pdf',fazPDF);lig('#link',mandaLink);lig('#antes',()=>{const x=rotaAntes();try{localStorage.removeItem('mapa-rota-antes')}catch{}rota=x;muda();avisa('Sua rota voltou')});
-  lig('#irprontos',()=>$('#prontos').scrollIntoView());
+  lig('#ircam',()=>$('#cam').scrollIntoView());
+  lig('#irprontos',()=>{visto.rt=true;visto.topo=0;vai('todas')});
   lig('#limpa',()=>{rota=[];muda()});
   lig('#copia',async e=>{const x='Minha rota\n'+ts.map((t,i)=>`${curto(acha(rota[i][0]))} → ${curto(acha(rota[i+1][0]))}: ${nf(t.km)} km (${t.como})`).join('\n')+`\nTotal: ${nf(tot)} km`;try{await navigator.clipboard.writeText(x);e.target.textContent='Copiado'}catch{e.target.textContent='Não deu para copiar'}});
   risca(ts,ajusta!==false);return noCaminho(ts);
 }
 // roteiros prontos: noites por cidade e gasto médio por pessoa em quarto de casal
 let ROT=null,euro=null,abertos=new Set(),estilo='m',faixa='';
-const PARTES=['Hospedagem','Comida','Passeios e transporte na cidade','Trens, ônibus, barcos e voos entre cidades'];
+const PARTES=['Passagem do Brasil, ida e volta','Hospedagem e taxa de turismo','Comida','Passeios e transporte na cidade','Trens, ônibus, barcos e voos entre cidades','Seguro viagem','Chip de internet e ida e volta do aeroporto','Reserva para imprevistos'];
 async function prontos(){
   try{ROT??=await pega('roteiros.json')}catch{return}const e=$('#prontos');if(!e)return;
   const soma=l=>l.reduce((a,b)=>a+b,0),reais=v=>euro?`cerca de R$ ${nf(Math.round(v*euro/100)*100)}`:'',FX=[['','Todos'],['15','15 a 18 dias'],['20','20 a 22 dias'],['25','25 a 30 dias']];
   const cabe=x=>!faixa||(faixa==='15'?x.dias<20:faixa==='20'?x.dias>=20&&x.dias<25:x.dias>=25);
   const nome=id=>esc(curto(acha(id)));
-  e.innerHTML=`<h2>Roteiros prontos</h2><p class="txt">De 15 a 30 dias. Escolha um e mude o que quiser depois.</p>
+  e.innerHTML=`<p class="txt">De 15 a 30 dias. Escolha um e mude o que quiser depois.</p>
   <div class="chips" role="group" aria-label="Duração">${FX.map(([k,n])=>`<button data-fx="${k}" aria-pressed="${k===faixa}">${n}</button>`).join('')}</div>
   <label for="estilo">Tipo de viagem</label><select id="estilo"><option value="e"${estilo==='e'?' selected':''}>Econômica</option><option value="m"${estilo==='m'?' selected':''}>Confortável</option></select>
   <ul class="rots">${ROT.filter(cabe).map(x=>{const v=x[estilo],s=soma(v);return`<li><img src="img/foto/${x.foto}-c-0.jpg" alt="" loading="lazy"><div class="cp"><h3>${esc(x.n)}</h3><p class="rg">${x.dias} dias</p><p class="txt">${esc(x.d)}</p><p class="cam2">${x.p.map(p=>nome(p[0])).join(' → ')}</p>
-  <p class="val"><b>€ ${nf(s)}</b> por pessoa <small>${reais(s)}${euro?', ':''}€ ${nf(Math.round(s/x.dias))} por dia, sem a passagem do Brasil</small></p>
+  <p class="val"><b>€ ${nf(s)}</b> por pessoa <small>${euro?reais(s)+', viagem':'Viagem'} completa com passagem</small><small>Passagem: € ${nf(v[0])}. Na Itália: cerca de € ${nf(Math.round((s-v[0])/x.dias))} por dia</small></p>
   <details data-rt="${x.id}"${abertos.has(x.id)?' open':''}><summary>Ver dia a dia e gastos</summary><ol class="dd">${(()=>{let d=1;return x.p.map(p=>{const a=d;d+=p[1];return`<li><b>${p[1]>1?`Dias ${a} a ${d-1}`:`Dia ${a}`}: ${nome(p[0])}</b><span>${p[1]} ${p[1]>1?'noites':'noite'}. ${esc(p[2])}.</span></li>`}).join('')+`<li><b>Dia ${x.dias}</b><span>Volta para casa por ${esc(x.ate)}.</span></li>`})()}</ol>
   <table><tbody>${PARTES.map((n,i)=>`<tr><td>${n}</td><td>€ ${nf(v[i])}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total por pessoa</td><td>€ ${nf(s)}</td></tr></tfoot></table></details>
   <button class="bt" data-usa="${x.id}">Usar este roteiro</button></div></li>`}).join('')}</ul>
-  <p class="txt" style="font-size:14px">Médias de dezembro de 2026, por pessoa em quarto de casal, com taxa de turismo. ${estilo==='e'?'Conta quarto simples ou hostel e refeições rápidas.':'Conta hotel 3 estrelas e uma refeição em restaurante por dia.'} Em julho e agosto a hospedagem sobe de 30% a 50%. A passagem do Brasil fica entre R$ 4.500 e R$ 6.000, ida e volta.</p>`;
+  <p class="txt" style="font-size:14px">Médias de dezembro de 2026, por pessoa em quarto de casal, saindo de São Paulo. ${estilo==='e'?'Conta quarto simples ou hostel e refeições rápidas.':'Conta hotel 3 estrelas e uma refeição em restaurante por dia.'} A passagem vai de R$ 4.500 a R$ 8.000 conforme o mês, e em julho e agosto a hospedagem sobe de 30% a 50%. Compras e passaporte não entram.</p>`;
   e.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{faixa=b.dataset.fx;prontos().then(()=>$('#prontos [data-fx][aria-pressed=true]').focus({preventScroll:true}))});
   $('#estilo').onchange=v=>{estilo=v.target.value;prontos().then(()=>$('#estilo').focus({preventScroll:true}))};
   e.querySelectorAll('details').forEach(d=>d.ontoggle=()=>abertos[d.open?'add':'delete'](d.dataset.rt));
@@ -725,7 +730,7 @@ async function prontos(){
 function usaRoteiro(x){
   const ids=l=>l.map(y=>y[0]).join();if(rota.length&&!ROT.some(y=>ids(y.p)===ids(rota)))try{localStorage.setItem('mapa-rota-antes',JSON.stringify(rota))}catch{}
   rota=[];for(const [id,,,m] of x.p){const a=rota.at(-1)?.[0];rota.push([id,!a?'':m||(trem(a,id)?'trem':estrada(acha(a),acha(id))?'ônibus':'voo'),m?1:0])}
-  muda();P.scrollTop=0;avisa('Roteiro de '+x.dias+' dias colocado na sua rota')}
+  guarda();pinos();vai('rota');avisa('Roteiro de '+x.dias+' dias colocado na sua rota')}
 // lugares famosos perto da linha de cada trecho, longe das paradas que a pessoa já tem
 const kmLinha=(p,l)=>{const q=Math.cos(p.lat*Math.PI/180)*111.3;let m=1/0;for(let i=0;i<l.length;i++){const ax=(l[i][1]-p.lon)*q,ay=(l[i][0]-p.lat)*111.3,n=l[i+1];if(!n){m=Math.min(m,Math.hypot(ax,ay));break}const dx=(n[1]-l[i][1])*q,dy=(n[0]-l[i][0])*111.3,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1)));m=Math.min(m,Math.hypot(ax+t*dx,ay+t*dy))}return m};
 let FAM=null;
@@ -737,7 +742,8 @@ let vC=0;async function noCaminho(ts){
     for(const f of famosos()){if(ja.has(f.m)||!X.some(T=>T.ix.has(f.m))||ps.some(c=>reta(c,f)<15))continue;const k=Math.min(...t.ls.map(g=>kmLinha(f,g)));if(k<=12)l.push({...f,k,i,s:f.w*(1-k/24)})}
     l.sort((a,b)=>b.s-a.s);let n=0;for(const f of l){if(n===2)break;if(tem.some(x=>x.m===f.m||reta(x,f)<12))continue;tem.push(f);n++}});
   const top=new Set([...tem].sort((a,b)=>b.s-a.s).slice(0,6)),ls=tem.filter(f=>top.has(f));if(!ls.length)return;
-  $('#cam').innerHTML=`<h2>Vale parar no caminho</h2><p class="txt">Lugares famosos perto da sua rota.</p><ul class="cam">${ls.map((f,j)=>`<li>${mini([f.n,0,0,0,f.q])}<div class="ct"><b>${esc(f.n)}</b><small>${esc(f.tp[0].toUpperCase()+f.tp.slice(1))}, ${esc(nomeCom(f.m))}. Entre ${esc(curto(ps[f.i]))} e ${esc(curto(ps[f.i+1]))}, ${f.k<2?'bem na linha':'a uns '+Math.round(f.k)+' km da linha'}.</small><div><button data-mais="${j}">Adicionar ${esc(nomeCom(f.m))}</button><button data-ve="${j}">Ver o lugar</button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.n+', '+LUG[f.m][0]+', Italy')}" target="_blank" rel="noopener">Notas no Maps</a></div></div></li>`).join('')}</ul>`;
+  $('#cam').innerHTML=`<h2>Minhas sugestões no caminho</h2><p class="txt">Lugares famosos perto da sua rota.</p><ul class="cam">${ls.map((f,j)=>`<li>${mini([f.n,0,0,0,f.q])}<div class="ct"><b>${esc(f.n)}</b><small>${esc(f.tp[0].toUpperCase()+f.tp.slice(1))}, ${esc(nomeCom(f.m))}. Entre ${esc(curto(ps[f.i]))} e ${esc(curto(ps[f.i+1]))}, ${f.k<2?'bem na linha':'a uns '+Math.round(f.k)+' km da linha'}.</small><div><button data-mais="${j}">Adicionar ${esc(nomeCom(f.m))}</button><button data-ve="${j}">Ver o lugar</button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.n+', '+LUG[f.m][0]+', Italy')}" target="_blank" rel="noopener">Notas no Maps</a></div></div></li>`).join('')}</ul>`;
+  const at=$('#ircam');if(at){at.hidden=false;at.textContent=ls.length>1?`Ver ${ls.length} sugestões no caminho`:'Ver 1 sugestão no caminho'}
   $('#cam').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ve){marcaRota(b);cidade=null;return abreAchado(ls[+b.dataset.ve])}
     const f=ls[+b.dataset.mais],id=idCom(f.m),a=rota[f.i][0];rota.splice(f.i+1,0,[id,trem(a,id)||X[0].ix.has(f.m)?'trem':'ônibus']);muda();avisa(nomeCom(f.m)+' entrou na sua rota')}}
 // link com a rota inteira: transporte e cidade de cada parada
@@ -932,7 +938,7 @@ RL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RL.cla
   new ResizeObserver(ajeita).observe(map.getContainer())}
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261227-5',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
+const VERSAO='20261227-6',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
 fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+(HASH0||location.hash))}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
