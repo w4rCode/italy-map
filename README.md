@@ -1,15 +1,17 @@
-# Itália de trem
+# Mapa da Itália
 
-Mapa interativo para planejar uma viagem pela Itália de trem, ônibus, carro, avião ou balsa.
+Mapa interativo para planejar uma viagem pela Itália.
 
 **Abrir o site:** https://w4rcode.github.io/italy-map/
 
-- 57 cidades com fotos, resumo, localização e tamanho
-- 256 pontos turísticos: ao clicar, o mapa aproxima até a rua
-- Rota com qualquer cidade da Itália e a distância de cada trecho
+- Mapa de ruas com as 20 regiões e quase 10 mil cidades e localidades
+- 57 cidades com fotos e 256 pontos turísticos
+- Toque em restaurante, museu, loja ou estação para ver endereço, horário e site, quando existem
+- "Como chegar" traça uma rota só, com trem e ônibus juntos, tempo, empresa, estações e preço quando disponível
+- Tela cheia, rota própria e distâncias
 - Funciona no celular e no computador
 
-As distâncias de trem seguem os trilhos. As de estrada são aproximadas.
+Os horários são de dezembro de 2026 e janeiro de 2027. Confirme no site da empresa antes de comprar. Algumas empresas de ônibus locais não divulgam horários abertos.
 
 ## Como rodar no computador
 
@@ -21,10 +23,9 @@ npx serve
 
 ## Créditos
 
-- Fotos: Wikimedia Commons. O autor, a licença e o link de cada uma aparecem ao ampliar a foto (lista completa em `fotos.json`).
-- Satélite e mapas gerais: [EOxCloudless](https://cloudless.eox.at) por EOX, com dados Copernicus Sentinel 2024, CC BY-NC-SA 4.0 (uso não comercial).
-- Ruas: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
-- Nomes de cidades: [GeoNames](https://www.geonames.org), CC BY 4.0.
-- Trilhos e estradas: [Natural Earth](https://www.naturalearthdata.com), domínio público.
-- Área e população: Wikidata.
-- Mapa: [Leaflet](https://leafletjs.com).
+- Fotos: Wikimedia Commons. O autor, a licença e o link de cada uma aparecem ao ampliar a foto (lista em `fotos.json`). Textos das cidades menores: Wikipédia.
+- Mapa: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://openmaptiles.org), [MapLibre](https://maplibre.org) e [Leaflet](https://leafletjs.com).
+- Horários de trem: Trenitalia e Italo, por [deryclem](https://github.com/deryclem) / CCISS NAP, CC BY 4.0; Trenord, EAV e ARST.
+- Horários de ônibus: FlixBus e empresas regionais, reunidos por [BusOne](https://busone.app) (uso não comercial) e [Mobility Database](https://mobilitydatabase.org).
+- Cidades: [GeoNames](https://www.geonames.org), CC BY 4.0. Limites: ISTAT por [openpolis](https://github.com/openpolis/geojson-italy), CC BY 4.0. Área, população e atrações: Wikidata.
+- Trilhos e estradas das distâncias: [Natural Earth](https://www.naturalearthdata.com), domínio público.
