@@ -2,7 +2,7 @@
 
 Mapa interativo para planejar uma viagem pela Itália de trem, ônibus, carro, avião ou balsa.
 
-**Abrir o site:** https://w4rcode.github.io/italia-de-trem/
+**Abrir o site:** https://w4rcode.github.io/italy-map/
 
 - 57 cidades com fotos, resumo, localização e tamanho
 - 256 pontos turísticos: ao clicar, o mapa aproxima até a rua
