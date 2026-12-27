@@ -117,6 +117,7 @@ select option{background:#1C2430;color:#E6E0D6}
 .rl button{min-height:42px;border:0;border-radius:10px;background-color:transparent;color:inherit;font:600 14px/1.2 Figtree,sans-serif;text-align:left}.rl li>button:first-child{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px}
 .rl i{width:24px;height:24px;border-radius:50%;background:#8A5A2B;color:#fff;font:700 12px/24px Figtree,sans-serif;text-align:center}.rl .tira{text-align:center;font-size:18px}
 .rl li.tr{display:block;margin:0 8px 0 19px;padding:3px 0 3px 21px;border-left:2px solid #8A5A2B;font-size:13px;line-height:1.35;color:#cfc7b8}.rl .tot{margin:0;padding:9px 14px 11px;border-top:1px solid #ffffff26;font-size:13px;font-weight:700}
+.bt:disabled{opacity:.7;cursor:wait}.comp h2{margin-bottom:0}
 .suges{margin-top:22px;padding:16px 18px 18px;border-radius:16px;background:#1C2430;color:#E6E0D6}.suges h2{margin:0 0 6px}.suges h3{margin:16px 0 4px;font-size:16px}.suges ul{list-style:disc;padding-left:20px}.suges ul li{padding:4px 0;line-height:1.45}.suges ul li::marker{color:#c98a4b}.suges ol li{display:flex;gap:10px;align-items:center;padding:5px 0}.suges ol{margin-top:10px}.suges i{width:26px;height:26px;flex:none;border-radius:50%;background:#4B1E23;color:#fff;font:700 14px/26px Figtree,sans-serif;text-align:center}.suges .muda{font-weight:700}.suges .muda i{background:#8A5A2B}
 .pe{grid-template-columns:auto minmax(0,1fr)}.pe b{text-align:right;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
@@ -618,9 +619,10 @@ function vRota(ajusta){
   rota=rota.filter(r=>acha(r[0]));if(rota[0])rota[0][1]='';
   const ts=rota.slice(1).map((r,i)=>tre(rota[i][0],r[0],r[1]||'trem')), tot=ts.reduce((s,t)=>s+t.km,0), por={};
   ts.forEach(t=>por[t.g]=(por[t.g]||0)+t.km);
-  mostra(`<h1>Minha rota</h1>${sugestao()}<label for="nova">Adicionar cidade</label><input id="nova" type="search" autocomplete="off" placeholder="Qualquer cidade da Itália"><div class="sug" id="sug" hidden></div>
+  mostra(`<h1>Minha rota</h1>${rotaAntes()?'<button class="bt v" id="antes">Voltar para a rota que eu tinha</button>':''}${sugestao()}<label for="nova">Adicionar cidade</label><input id="nova" type="search" autocomplete="off" placeholder="Qualquer cidade da Itália"><div class="sug" id="sug" hidden></div>
   ${rota.length?`<ol class="rota" style="margin-top:14px">${rota.map((r,i)=>{const c=acha(r[0]);return`<li>${i?`<div class="pe"><select id="modo-${i}" data-m="${i}" aria-label="Como ir até ${esc(c.n)}">${MODOS.map(m=>`<option value="${m}"${m===r[1]?' selected':''}>${m==='voo'?'avião':m}</option>`).join('')}</select><b data-tr="${i}"></b></div>`:''}<div class="pa"><i>${i+1}</i><button class="n" data-c="${esc(c.id)}">${esc(curto(c))}</button><button class="ic" data-s="${i}" aria-label="Subir ${esc(c.n)}"${i?'':' disabled'}>↑</button><button class="ic" data-b="${i}" aria-label="Descer ${esc(c.n)}"${i<rota.length-1?'':' disabled'}>↓</button><button class="ic" data-x="${i}" aria-label="Tirar ${esc(c.n)}">×</button></div></li>`}).join('')}</ol>`:'<p class="txt" style="margin-top:16px">Sua rota está vazia. Escreva o nome da primeira cidade ali em cima.</p>'}
-    ${rota.length>1?`<button class="bt" id="calcula">Calcular rota</button>`:rota.length?'<p class="txt" style="margin-top:14px">Adicione mais uma cidade para calcular.</p>':''}
+    ${rota.length>1?`<section class="comp"><h2>Compartilhar a rota</h2><button class="bt" id="pdf">Baixar PDF</button><button class="bt v" id="link">Compartilhar link</button></section>`:''}
+  ${rota.length>1?`<button class="bt" id="calcula">Calcular rota</button>`:rota.length?'<p class="txt" style="margin-top:14px">Adicione mais uma cidade para calcular.</p>':''}
   ${calc&&rota.length>1?`<section id="resumo"><h2>Distância da rota</h2><div class="res"><strong>${nf(tot)} km</strong><p>${rota.length} paradas, ${ts.length} ${ts.length>1?'trechos':'trecho'}</p><p data-th></p></div>
   <table><tbody>${ts.map((t,i)=>`<tr><td>${esc(curto(acha(rota[i][0])))} → ${esc(curto(acha(rota[i+1][0])))}<small>${esc(t.como)}</small></td><td>${nf(t.km)} km</td></tr>`).join('')}</tbody><tfoot>${Object.keys(por).length>1?Object.entries(por).map(([g,k])=>`<tr><td>${g==='estrada'?'Por estrada':'De '+esc(g==='voo'?'avião':g)}</td><td>${nf(k)} km</td></tr>`).join(''):''}<tr><td>Total</td><td>${nf(tot)} km</td></tr></tfoot></table>
   <button class="bt" id="copia">Copiar a lista</button><p class="txt" style="font-size:14px;margin-top:10px">Os km por estrada são aproximados.</p></section>`:''}
@@ -630,10 +632,77 @@ function vRota(ajusta){
   const lig=(s,f)=>{const e=$(s);if(e)e.onclick=f};
   lig('#calcula',()=>{calc=true;guarda();vRota();$('#resumo').scrollIntoView({behavior:calm?'auto':'smooth'})});
   lig('#ordena',()=>{usaOrdem(melhorOrdem());calc=true;muda();P.scrollTop=0;avisa('Rota reorganizada')});
+  lig('#pdf',fazPDF);lig('#link',mandaLink);lig('#antes',()=>{const x=rotaAntes();try{localStorage.removeItem('mapa-rota-antes')}catch{}rota=x;muda();avisa('Sua rota voltou')});
   lig('#limpa',()=>{rota=[];calc=false;muda()});
   lig('#copia',async e=>{const x='Minha rota\n'+ts.map((t,i)=>`${curto(acha(rota[i][0]))} → ${curto(acha(rota[i+1][0]))}: ${nf(t.km)} km (${t.como})`).join('\n')+`\nTotal: ${nf(tot)} km`;try{await navigator.clipboard.writeText(x);e.target.textContent='Copiado'}catch{e.target.textContent='Não deu para copiar'}});
   risca(calc?ts:rota.slice(1).map((r,i)=>({reta:true,ls:[[rota[i][0],r[0]].map(acha).map(c=>[c.lat,c.lon])]})),ajusta!==false);
 }
+// link com a rota inteira: transporte e cidade de cada parada
+const LETRA={trem:'t','ônibus':'o',carro:'c',voo:'v',balsa:'b'}, LETRAS=Object.fromEntries(Object.entries(LETRA).map(([a,b])=>[b,a]));
+const linkRota=()=>location.origin+location.pathname+'#rota='+rota.map(([id,m,s],i)=>{const l=i?LETRA[m]||'t':'x';return(s?l.toUpperCase():l)+encodeURIComponent(id).replace(/[!'()*_~]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())}).join('_');
+const rotaAntes=()=>{try{const x=JSON.parse(localStorage.getItem('mapa-rota-antes'));return Array.isArray(x)&&x.length&&x.every(r=>Array.isArray(r)&&acha(r[0]))?x:null}catch{return null}};
+function recebeRota(h){let n;try{n=h.slice(5).split('_').slice(0,60).map(x=>{const l=x[0].toLowerCase();return[decodeURIComponent(x.slice(1)),LETRAS[l]||'',x[0]!==l?1:0]}).filter(x=>acha(x[0]))}catch{return false}
+  if(!n.length)return false;n.forEach((x,i)=>x[1]=i?x[1]||'trem':'');const ch=x=>x.map(y=>y[0]).join();
+  if(rota.length&&ch(rota)!==ch(n))try{localStorage.setItem('mapa-rota-antes',JSON.stringify(rota))}catch{}
+  rota=n;calc=true;guarda();pinos();return true}
+async function mandaLink(){const url=linkRota(),nomes=rota.map(x=>curto(acha(x[0]))).join(', ');
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Minha rota pela Itália',text:'Minha rota pela Itália: '+nomes,url});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);avisa('Link copiado')}catch{prompt('Copie o link da rota:',url)}}
+
+/* PDF da rota */
+const JS={};const script=u=>JS[u]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete JS[u];no(Error('script'))};document.head.append(s)});
+const fig=u=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
+const corta=(i,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const e=Math.max(w/i.width,h/i.height);c.getContext('2d').drawImage(i,(w-i.width*e)/2,(h-i.height*e)/2,i.width*e,i.height*e);return c.toDataURL('image/jpeg',.86)};
+let letraT=null;const letraTitulo=()=>letraT??=fetch('https://raw.githubusercontent.com/google/fonts/main/ofl/oranienbaum/Oranienbaum-Regular.ttf').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)}).catch(()=>{letraT=null;return null});
+// desenha o mapa da rota numa imagem; sem o mapa de ruas, usa o contorno das regiões
+async function mapaPDF(paradas,trs,H){
+  const W=930,Z=2,pts=trs.flatMap(x=>x.ls.flat()),ps=pts.length?pts:paradas.map(p=>[p.c.lat,p.c.lon]);
+  const la=ps.map(p=>p[0]),lo=ps.map(p=>p[1]),cx=[Math.min(...lo),Math.max(...lo)],cy=[Math.min(...la),Math.max(...la)];
+  const cv=document.createElement('canvas');cv.width=W*Z;cv.height=H*Z;const g=cv.getContext('2d');g.scale(Z,Z);let onde=null;
+  if(gl&&gl.isStyleLoaded()!==undefined&&window.maplibregl){const d=document.createElement('div');d.style.cssText=`position:fixed;left:-5000px;top:0;width:${W}px;height:${H}px`;document.body.append(d);let m=null;
+    try{const st=gl.getStyle();st.layers=st.layers.filter(l=>!/^(cid-|lig|reg-sel|reg-area)/.test(l.id));
+      m=new maplibregl.Map({container:d,style:st,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:Z,canvasContextAttributes:{preserveDrawingBuffer:true},bounds:[[cx[0],cy[0]],[cx[1],cy[1]]],fitBoundsOptions:{padding:{top:50,bottom:50,left:80,right:110},maxZoom:11}});
+      await new Promise((ok,no)=>{m.once('idle',ok);setTimeout(()=>no(Error('tempo')),15000)});g.drawImage(m.getCanvas(),0,0,W,H);
+      const pr=new Map();onde=(a,o)=>{const k=a+','+o;let p=pr.get(k);if(!p){const q=m.project([o,a]);pr.set(k,p=[q.x,q.y])}return p};pts.forEach(p=>onde(...p));paradas.forEach(p=>onde(p.c.lat,p.c.lon))}catch{onde=null}
+    m?.remove();d.remove()}
+  if(!onde){const my=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360))*180/Math.PI,y0=my(cy[0]),y1=my(cy[1]),e=Math.min((W-190)/Math.max(cx[1]-cx[0],1),(H-100)/Math.max(y1-y0,1)),mx=(cx[0]+cx[1])/2,mm=(y0+y1)/2;onde=(a,o)=>[W/2+(o-mx)*e,H/2-(my(a)-mm)*e];
+    g.fillStyle='#9ebdff';g.fillRect(0,0,W,H);g.fillStyle='#f8f4f0';g.strokeStyle='#8a4a63';g.lineWidth=.8;for(const f of REG.geo.features){g.beginPath();for(const pol of f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)for(const an of pol)an.forEach(([o,a],i)=>{const p=onde(a,o);i?g.lineTo(...p):g.moveTo(...p)});g.fill();g.stroke()}}
+  g.lineJoin=g.lineCap='round';for(const [cor,w] of[['#fff',7],['#e0246a',4]])for(const x of trs){g.setLineDash(x.reta?[1,9]:[]);g.strokeStyle=cor;g.lineWidth=w;for(const l of x.ls){g.beginPath();l.forEach((p,i)=>i?g.lineTo(...onde(...p)):g.moveTo(...onde(...p)));g.stroke()}}
+  g.setLineDash([]);const gr=new Map();paradas.forEach((p,i)=>{const x=gr.get(p.id);x?x.n.push(i+1):gr.set(p.id,{c:p.c,n:[i+1]})});
+  const ls=[...gr.values()].map(x=>({...x,p:onde(x.c.lat,x.c.lon),m:x.n.length>1?14+x.n.join(' e ').length*4:13})),caixas=ls.map(x=>[x.p[0]-x.m,x.p[1]-13,2*x.m,26]),bate=b=>b[0]<4||b[1]<4||b[0]+b[2]>W-4||b[1]+b[3]>H-4?9:caixas.filter(c=>b[0]<c[0]+c[2]&&c[0]<b[0]+b[2]&&b[1]<c[1]+c[3]&&c[1]<b[1]+b[3]).length;
+  g.textBaseline='middle';for(const x of ls){const [a,b]=x.p,nm=curto(x.c);g.font='600 15px Figtree,sans-serif';const w=g.measureText(nm).width+16,op=[[a+x.m+3,b-12],[a-x.m-3-w,b-12],[a-w/2,b-40],[a-w/2,b+16]].map(q=>[...q,w,24]).sort((p,q)=>bate(p)-bate(q))[0];caixas.push(op);
+    g.fillStyle='#0b4a5e';g.beginPath();g.roundRect(...op,12);g.fill();g.fillStyle='#fff';g.textAlign='left';g.fillText(nm,op[0]+8,op[1]+12.5)}
+  for(const x of ls){const [a,b]=x.p,n=x.n.join(' e '),w=x.m;g.beginPath();g.roundRect(a-w,b-13,2*w,26,13);g.fillStyle='#b81f55';g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke();g.fillStyle='#fff';g.font='700 14px Figtree,sans-serif';g.textAlign='center';g.fillText(n,a,b+.8)}
+  return cv.toDataURL('image/jpeg',.88)}
+let montando=false;async function fazPDF(){
+  if(montando)return;montando=true;const bt=x=>{const b=$('#pdf');if(b){b.textContent=x;b.disabled=x!=='Baixar PDF'}};bt('Montando o PDF…');
+  try{
+    for(let k=0;k<2;k++){await tempos();if(rota.every((x,i)=>!i||IT.has(chT(i))))break}bt('Montando o PDF…');
+    const ps=rota.map(([id])=>({id,c:acha(id)})),leg=rota.map((x,i)=>i?legenda(i).replace(' · vendo o tempo…',''):''),trs=rota.slice(1).map((x,i)=>tre(rota[i][0],x[0],x[1]||'trem')),soma=textoSoma(),url=linkRota(),alto=ps.length===3?80:108;
+    const [,mapa,tt,fts]=await Promise.all([script('https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'),document.fonts.ready.then(()=>mapaPDF(ps,trs,alto*5)),letraTitulo(),Promise.all(ps.map(async p=>{if(p.c.x)return null;const f=fotosDe(p.id+'/c')[0],i=f&&await fig(arq(f.s));return i&&{d:corta(i,720,440),f}}))]);
+    const doc=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),L=12,W=186,B=282;doc.setProperties({title:'Minha rota pela Itália'});
+    if(tt){doc.addFileToVFS('t.ttf',tt);doc.addFont('t.ttf','Titulo','normal')}
+    const letra=(k,tam,cor)=>{k==='t'?doc.setFont(tt?'Titulo':'times','normal'):doc.setFont('helvetica',k==='b'?'bold':'normal');doc.setFontSize(tam);doc.setTextColor(cor)},alt=tam=>tam*.3528*1.32;
+    const poeT=(s,x,y,k,tam,cor,w,max)=>{letra(k,tam,cor);let l=w?doc.splitTextToSize(s,w):[s];if(max&&l.length>max){l=l.slice(0,max);l[max-1]=l[max-1].replace(/[\s,.;]*\S*$/,'')+'…'}l.forEach((q,i)=>doc.text(q,x,y+i*alt(tam)));return l.length*alt(tam)};
+    doc.setFillColor('#1C2430');doc.rect(0,0,210,36,'F');poeT('Minha rota pela Itália',L,17,'t',28,'#E6E0D6');
+    poeT(`${curto(ps[0].c)} a ${curto(ps.at(-1).c)} · ${ps.length} paradas · ${soma}`,L,26,'n',11,'#E6E0D6',128,2);
+    doc.setFillColor('#8A5A2B');doc.roundedRect(148,13,50,11,4,4,'F');letra('b',10,'#ffffff');doc.text('Abrir esta rota no site',173,20,{align:'center'});doc.link(148,13,50,11,{url});
+    doc.addImage(mapa,'JPEG',L,42,W,alto);let y=alto+52;
+    const novo=()=>{doc.addPage();y=18};
+    ps.forEach((p,i)=>{const c=p.c,ft=fts[i],w=ft?112:W-14,x=L+14,ver=c.p.length?'O que ver: '+c.p.slice(0,5).map(q=>q.n).join(', ')+'.':'';
+      letra('n',10,'#000');const nl=(s,m)=>s?Math.min(m,doc.splitTextToSize(s,w).length)*alt(10):0;const reg=c.r+(c.pv&&c.pv!==c.n?', província de '+c.pv:''),h=Math.max(ft?35:12,14+nl(c.z,4)+(ver?1.5+nl(ver,3):0)),ha=i?13:0;
+      if(y+ha+h>B)novo();
+      if(i){doc.setDrawColor('#8A5A2B');doc.setLineWidth(.6);doc.line(L+4.5,y-1,L+4.5,y+8);poeT(leg[i],x,y+4.8,'b',10,'#8A5A2B');y+=ha}
+      doc.setFillColor('#4B1E23');doc.circle(L+4.5,y+4.5,4.5,'F');letra('b',10,'#ffffff');doc.text(String(i+1),L+4.5,y+4.6,{align:'center',baseline:'middle'});
+      poeT(curto(c),x,y+6.5,'t',18,'#121212');let z=y+11.8;z+=poeT(reg,x,z,'b',9.5,'#4B1E23')+.6;if(c.z)z+=poeT(c.z,x,z,'n',10,'#2b2b2b',w,4)+1.5;if(ver)poeT(ver,x,z,'n',10,'#5a5f3f',w,3);
+      if(ft){doc.addImage(ft.d,'JPEG',L+W-54,y,54,33);doc.link(L+W-54,y,54,33,{url:ft.f.f[2]})}
+      y+=h+4});
+    const cr=[...new Map(ps.map((p,i)=>[p.id,fts[i]&&`${curto(p.c)}: ${[fts[i].f.f[0],fts[i].f.f[1]].filter(Boolean).join(', ')}`]).filter(q=>q[1])).values()],tx=(cr.length?'Fotos: '+cr.join('; ')+'. ':'')+'Mapa: © colaboradores do OpenStreetMap, OpenFreeMap e OpenMapTiles.';
+    letra('n',7.5,'#6a655b');const hc=doc.splitTextToSize(tx,W).length*alt(7.5);if(y+hc+4>B+5)novo();poeT(tx,L,y+5,'n',7.5,'#6a655b',W);
+    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);letra('n',8.5,'#6a655b');doc.text(`${i} de ${n}`,L+W,291,{align:'right'})}
+    doc.save('minha-rota-italia.pdf');avisa('PDF pronto');
+  }catch(e){console.warn('pdf',e);avisa('Não deu para montar o PDF. Confira a internet.')}
+  montando=false;bt('Baixar PDF')}
 // distância e tempo de cada trecho, com os mesmos horários de Como chegar
 const TC=new Map(),IT=new Map();
 const tre=(a,b,m)=>{const k=a+'|'+b+'|'+m;let x=TC.get(k);if(!x)TC.set(k,x=trecho(a,b,m));return x};
@@ -734,8 +803,8 @@ const Volta=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','volta-m'),
 const Lista=L.Control.extend({onAdd(){const d=L.DomUtil.create('details','rl');d.id='rl';d.open=innerWidth>820;d.hidden=true;d.innerHTML='<summary>Minha rota</summary><ol></ol>';L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fora)tiraDaRota(b.dataset.fora);else abre(b.dataset.id)});return d}});new Lista({position:'topleft'}).addTo(map);
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261226-7';
-fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{});
+const VERSAO='20261226-8',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
+fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+(HASH0||location.hash))}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
   D=d;FT=f;LUG=l;REG=g;LUG.forEach((l,i)=>LI[lid(l)]=i);for(const [k,v] of Object.entries(REG.cid))v.forEach(i=>FEAT[i]??=k);if(e){EST={pt:{},viz:{}};for(const [a,b,k,g] of e){EST.pt[a]=g[0];EST.pt[b]=g.at(-1);(EST.viz[a]??=[]).push([b,k,g,false]);(EST.viz[b]??=[]).push([a,k,g,true])}}
@@ -743,8 +812,8 @@ Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estrada
   for(const e of D.trilhos){(viz[e.a]??=[]).push([e.b,e]);(viz[e.b]??=[]).push([e.a,e])}
   let s={};try{s=JSON.parse(localStorage.getItem('mapa-italia'))||{}}catch{}
   rota=Array.isArray(s.rota)&&s.rota.every(r=>Array.isArray(r)&&acha(r[0]))?s.rota:[];calc=s.calc!==false;if(by[s.de])de=s.de;if(by[s.ate])ate=s.ate;
-  pinos();ligaMapa();const h=location.hash.slice(1);if(by[h])abre(h);else vCidades();
-  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(by[h]&&h!==cidade)abre(h)});
+  pinos();ligaMapa();const h=location.hash.slice(1);if(h.startsWith('rota=')&&recebeRota(h))vai('rota');else if(by[h])abre(h);else vCidades();
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('rota=')){if(recebeRota(h))vai('rota')}else if(by[h]&&h!==cidade)abre(h)});
   document.fonts?.ready.then(nomes);
 }).catch(e=>{console.error(e);const c=$('#carga');if(c)c.textContent='O mapa não carregou. Recarregue a página para tentar de novo.'});
 /* barrinha entre o mapa e o painel */
