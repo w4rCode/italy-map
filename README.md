@@ -7,7 +7,7 @@ Mapa interativo para planejar uma viagem pela Itália.
 - Mapa de ruas com as 20 regiões e quase 10 mil cidades e localidades
 - Fotos das cidades e 256 pontos turísticos
 - Toque em restaurante, museu, loja ou estação para ver endereço, horário e site, quando existem
-- Aba "Trens e ônibus" com as ligações sem troca de cada cidade
+- Aba "Como chegar" com as ligações sem troca de cada cidade
 - "Como chegar" traça uma rota só, com trem e ônibus juntos, tempo, empresa, estações e preço quando disponível
 - Tela cheia, rota própria e distâncias
 - Funciona no celular e no computador
