@@ -297,7 +297,9 @@ const horas=h=>h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g,m=>HD[m]).replace(/\bo
 const pj=(u,ms=9000)=>{const a=new AbortController();setTimeout(()=>a.abort(),ms);return fetch(u,{signal:a.signal}).then(r=>r.ok?r.json():null).catch(()=>null)};
 const url=u=>/^https?:\/\//.test(u)?u:'https://'+u;
 // foto da Wikipédia: só entra se for colorida
-const colorida=u=>new Promise(ok=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let n=0;for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])>28)n++;ok(n>30)}catch{ok(true)}};m.onerror=()=>ok(false);m.src=u});
+// preto e branco (ou amarelada antiga): a cor quase não varia de um ponto da foto para outro
+const semCor=d=>{const N=d.length/4;let a=0,b=0,p=0,q=0;for(let i=0;i<d.length;i+=4){const x=d[i]-d[i+1],y=d[i+2]-d[i+1];a+=x;b+=y;p+=x*x;q+=y*y}return Math.sqrt(p/N-(a/N)**2)+Math.sqrt(q/N-(b/N)**2)<8.5};
+const colorida=u=>new Promise(ok=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;ok(!semCor(d))}catch{ok(true)}};m.onerror=()=>ok(false);m.src=u});
 async function resumo(t,lg='pt'){const s=await pj(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);if(!s||s.type!=='standard')return null;const o={t:s.extract,u:s.content_urls?.desktop?.page};
   const im=s.thumbnail?.source;if(im&&!/\.svg|locator|map|stemma|coat|bandiera|flag/i.test(decodeURIComponent(im))&&await colorida(im)){o.f=(s.originalimage?.width||0)>700?im.replace(/\/\d+px-/,'/500px-'):im;o.a=im}return o}
 const fotoW=(o,n)=>o?.f?`<figure class="foto1"><img src="${esc(o.f)}" alt="${esc(n)}" onerror="this.onerror=null;this.src='${esc(o.a)}'"><figcaption>Foto: <a href="${esc(o.uf||o.u)}" target="_blank" rel="noopener">${/commons/.test(o.uf||o.u)?'Wikimedia Commons':'Wikipédia'}</a></figcaption></figure>`:'';
@@ -534,7 +536,7 @@ const quase=(a,b)=>{if(b.length<a.length-1)return false;let i=0;while(i<a.length
 const fotoP=(p,w=250)=>{const f=FTP[p[4]||p[0]];if(!f)return'';const n=encodeURIComponent(f.slice(2));return`https://upload.wikimedia.org/wikipedia/commons/thumb/${f[0]}/${f.slice(0,2)}/${n}/${w}px-${n}${/\.webp$/i.test(f)?'.png':''}`};
 const comFoto=l=>[...l].sort((a,b)=>!!FTP[b[4]||b[0]]-!!FTP[a[4]||a[0]]);
 const mini=p=>{const u=fotoP(p);return`<span class="mini">${u?`<img src="${esc(u)}" alt="" width="84" height="64" loading="lazy" crossorigin="anonymous" data-mini>`:''}</span>`};
-const cinza=m=>{try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let n=0;for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])>28)n++;return n<=30}catch{return false}};
+const cinza=m=>{try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;return semCor(d)}catch{return false}};
 document.addEventListener('load',e=>{const m=e.target;if(m.dataset?.mini!=null&&cinza(m))m.remove()},true);
 let PTS=null;
 function pontosTodos(){
@@ -892,7 +894,7 @@ RL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RL.cla
   new ResizeObserver(ajeita).observe(map.getContainer())}
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261227-3',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
+const VERSAO='20261227-4',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
 fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+(HASH0||location.hash))}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
