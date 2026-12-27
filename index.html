@@ -111,8 +111,18 @@ select option{background:#1C2430;color:#E6E0D6}
 #aviso{position:fixed;z-index:3000;left:50%;top:14px;transform:translate(-50%,-90px);width:max-content;max-width:calc(100vw - 24px);padding:12px 20px;border-radius:24px;background:#1C2430;color:#E6E0D6;font-weight:600;box-shadow:0 6px 24px #0008;opacity:0;transition:transform .35s ease,opacity .3s;pointer-events:none}
 #aviso.on{transform:translate(-50%,0);opacity:1}
 /* lista da rota sobre o mapa */
-.rl{width:250px;border-radius:16px;background:#121212ee;color:#E6E0D6;box-shadow:0 4px 18px #0006;overflow:hidden}.rl[hidden]{display:none}
-.rl summary{margin:0;min-height:44px;padding:10px 14px;font-weight:700}.rl ol{max-height:min(46vh,420px);overflow-y:auto;padding:0 6px 6px}
+.rl{position:absolute;z-index:1001;left:10px;top:122px;display:flex;flex-direction:column;width:250px;border-radius:16px;background:#121212ee;color:#E6E0D6;box-shadow:0 4px 18px #0006;overflow:hidden}.rl[hidden]{display:none}
+.rlt{flex:none;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.rl.leva{box-shadow:0 10px 30px #000a}.rl.leva .rlt{cursor:grabbing}
+.rlt .nome{flex:1;min-width:0;padding:4px 10px;font-size:15px;font-weight:700;cursor:inherit}.rlt .nome::before{content:'';display:inline-block;width:10px;height:14px;margin-right:9px;vertical-align:-2px;opacity:.6;background:radial-gradient(circle,currentColor 1.4px,transparent 1.6px) 0 0/5px 5px}
+.rlt .amp,.rlt .chx{flex:none;min-width:42px;padding:0 8px;text-align:center}.rlt svg{display:block;margin:auto}.rlt .chx{display:none}.rl.gr .chx{display:block}
+.rl ol{max-height:min(46vh,420px);min-height:0;overflow-y:auto;padding:0 6px 6px}.rl.fechada ol,.rl.fechada .tot,.rl.fechada .canto{display:none}
+.rl.gr{width:400px}.rl.gr ol{max-height:none}.rl.gr li button{font-size:16px}.rl.gr li.tr,.rl.gr .tot{font-size:14.5px}
+.canto{position:absolute;right:0;bottom:0;width:28px;height:28px;cursor:nwse-resize;touch-action:none}.canto::after{content:'';position:absolute;right:7px;bottom:7px;width:9px;height:9px;border:solid #cfc7b8;border-width:0 2px 2px 0;border-radius:0 0 4px 0}
+/* rota em tela cheia: fundo preto e lista sem caixa */
+.rl.tc{position:fixed;z-index:2500;inset:0!important;width:auto!important;height:auto!important;max-height:none!important;padding:max(20px,4vh) max(16px,calc(50vw - 330px));border-radius:0;background:#000;box-shadow:none;animation:surge .45s ease-out}@keyframes surge{from{opacity:0}}
+.rl.tc>*{background:transparent;animation:sobe .55s ease-out}@keyframes sobe{from{opacity:0;transform:translateY(8px)}}.rl.tc li{animation:none}.rl.tc.sai{opacity:0;transition:opacity .28s ease-in}
+.rl.tc .rlt{cursor:default;touch-action:auto;padding-bottom:12px}.rl.tc .nome{font:400 clamp(28px,5vw,40px)/1.1 Oranienbaum,serif;pointer-events:none}.rl.tc .nome::before,.rl.tc .amp,.rl.tc .canto{display:none}.rl.tc .chx{display:block;padding:0 16px;border:1px solid #ffffff59;border-radius:22px;min-height:44px}
+.rl.tc li{grid-template-columns:minmax(0,1fr) 48px}.rl.tc li button{min-height:52px;font-size:19px}.rl.tc li>button:first-child{grid-template-columns:32px minmax(0,1fr);gap:14px}.rl.tc i{width:32px;height:32px;line-height:32px;font-size:15px}.rl.tc li.tr{margin-left:23px;padding:7px 0 7px 29px;font-size:16px}.rl.tc .tot{flex:none;padding:16px 14px 0;font-size:18px}
 .rl li{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;animation:entra .35s}@keyframes entra{from{opacity:0;transform:translateX(-14px)}}
 .rl button{min-height:42px;border:0;border-radius:10px;background-color:transparent;color:inherit;font:600 14px/1.2 Figtree,sans-serif;text-align:left}.rl li>button:first-child{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:center;padding:4px 8px}
 .rl i{width:24px;height:24px;border-radius:50%;background:#8A5A2B;color:#fff;font:700 12px/24px Figtree,sans-serif;text-align:center}.rl .tira{text-align:center;font-size:18px}
@@ -136,7 +146,7 @@ select option{background:#1C2430;color:#E6E0D6}
 .leaflet-touch .leaflet-bar a,.leaflet-bar a{width:42px;height:42px;line-height:42px;color:#10303b;background:#fff}
 .volta{background:#8A5A2B;color:#fff;border:0;min-height:44px;padding:8px 14px;font-weight:700;box-shadow:0 1px 5px #0006}
 @media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--alto,46%) 22px minmax(0,1fr)}h1{font-size:34px}.leaflet-control-attribution{font-size:10px}}
-@media(max-width:820px){.rl{width:196px}.rl ol{max-height:20dvh}#add{min-height:46px;font-size:14px;padding:6px 14px 6px 8px}nav{gap:2px;padding:6px 4px}nav button{font-size:13px;padding:2px 0}.volta-m{display:flex;gap:8px}.volta-m .bmapa{margin:0;padding:8px 11px;font-size:14px}}
+@media(max-width:820px){.rl{width:212px;top:64px}.rl ol{max-height:20dvh}#add{min-height:46px;font-size:14px;padding:6px 14px 6px 8px}nav{gap:2px;padding:6px 4px}nav button{font-size:13px;padding:2px 0}.volta-m{display:flex;gap:8px}.volta-m .bmapa{margin:0;padding:8px 11px;font-size:14px}}
 @media(max-width:820px) and (orientation:portrait){.cheio.info aside{top:auto;left:0;right:0;bottom:0;width:auto;height:56dvh}.cheio.info #map{height:44dvh}}
 @media(max-width:820px) and (orientation:landscape){body{grid-template-columns:minmax(0,1fr) 20px var(--lado,50%);grid-template-rows:minmax(0,1fr)}}
 </style>
@@ -558,8 +568,8 @@ const cidadeAdd=()=>cena==='ir'&&ruma?.ate?.id||cena==='daqui'&&ruma?.de||cidade
 // contador da aba, lista sobre o mapa e botão de adicionar
 function mostraRota(){
   const n=rota.length,l=$('#rl'),b=$('#add');$('#t-rota').textContent='Minha rota'+(n?` (${n})`:'');if(!l||!b)return;
-  l.hidden=!n||aba==='rota';const y=l.querySelector('ol')?.scrollTop||0,k=rota.map(r=>r[0]).join();
-  if(l.dataset.k!==k){l.dataset.k=k;l.querySelector('summary').textContent=`Minha rota (${n})`;l.querySelector('ol').innerHTML=rota.map(([id],i)=>{const c=curto(acha(id));return`${i?`<li class="tr" data-tr="${i}"></li>`:''}<li><button data-id="${esc(id)}"><i>${i+1}</i><span>${esc(c)}</span></button><button class="tira" data-fora="${esc(id)}" aria-label="Tirar ${esc(c)} da rota">×</button></li>`}).join('');l.querySelector('.tot')?.remove();if(n>1)l.insertAdjacentHTML('beforeend','<p class="tot">Total: <span data-tt></span></p>');l.querySelector('ol').scrollTop=y;if(aba!=='rota')tempos()}else mostraTempos();
+  l.hidden=!n||aba==='rota';if(l.hidden&&l.classList.contains('tc'))telaRota(false,true);const y=l.querySelector('ol')?.scrollTop||0,k=rota.map(r=>r[0]).join();
+  if(l.dataset.k!==k){l.dataset.k=k;l.querySelector('.nome').textContent=`Minha rota (${n})`;l.querySelector('ol').innerHTML=rota.map(([id],i)=>{const c=curto(acha(id));return`${i?`<li class="tr" data-tr="${i}"></li>`:''}<li><button data-id="${esc(id)}"><i>${i+1}</i><span>${esc(c)}</span></button><button class="tira" data-fora="${esc(id)}" aria-label="Tirar ${esc(c)} da rota">×</button></li>`}).join('');l.querySelector('.tot')?.remove();if(n>1)l.querySelector('ol').insertAdjacentHTML('afterend','<p class="tot">Total: <span data-tt></span></p>');l.querySelector('ol').scrollTop=y;if(aba!=='rota')tempos();ajeita()}else mostraTempos();if(!l.hidden)ajeita();
   b.hidden=aba==='rota'||aba==='dist';const id=cidadeAdd(),c=id&&acha(id),tem=c&&naRota(id);b.classList.toggle('tem',!!tem);b.innerHTML=`<i>${tem?'✓':'+'}</i><span>${c?tem?esc(curto(c))+' está na rota':'Adicionar '+esc(curto(c)):'Adicionar à rota'}</span>`;b.title=tem?'Tirar da rota':'Adicionar à rota';
 }
 const noAdd=()=>{const id=cidadeAdd();if(!id){avisa('Toque em uma cidade para adicionar');return}
@@ -793,17 +803,50 @@ P.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.parentNode.cl
 P.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=+(m.dataset.t||0)+1,u=m.src.split('?')[0];m.dataset.t=n;if(n<4)setTimeout(()=>m.src=u+'?t='+n,n*900);else if(m.nextElementSibling)m.nextElementSibling.textContent='A foto não abriu. Confira a internet.'},true);
 P.addEventListener('change',e=>{const m=e.target.dataset.m;if(m!=null){rota[m][1]=e.target.value;rota[m][2]=1;muda();$('#modo-'+m)?.focus()}});
 // onda de cor que sai do ponto clicado
-document.addEventListener('click',e=>{const b=e.target.closest?.('button,a.bt,.rl summary');if(!b||calm||b.disabled||b.matches('.lista [data-c],.lista [data-de],.fita button,.leaflet-control-attribution button'))return;
+document.addEventListener('click',e=>{const b=e.target.closest?.('button,a.bt');if(!b||calm||b.closest('.leva')||b.disabled||b.matches('.lista [data-c],.lista [data-de],.fita button,.leaflet-control-attribution button'))return;
   const q=b.getBoundingClientRect(),o=document.createElement('span'),i=document.createElement('i'),x=e.detail?e.clientX-q.x:q.width/2,y=e.detail?e.clientY-q.y:q.height/2,d=2*Math.hypot(Math.max(x,q.width-x),Math.max(y,q.height-y));
   o.className='onda';o.style.cssText=`left:${q.x}px;top:${q.y}px;width:${q.width}px;height:${q.height}px;border-radius:${getComputedStyle(b).borderRadius}`;
   o.style.setProperty('--h',b.matches('.bt:not(.v),.bmapa,#add')?'#4B1E23':'#8A5A2B');i.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`;
   o.append(i);document.body.append(o);setTimeout(()=>o.remove(),650)},true);
 for(const k of ABAS)$('#t-'+k).onclick=()=>{if(k==='cidades'&&aba==='cidades'&&!cidade)regiao='';vai(k)};
-const Volta=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','volta-m'),b=L.DomUtil.create('button','bmapa',d),f=L.DomUtil.create('button','bmapa',d);b.textContent='Itália inteira';f.textContent='Tela cheia';f.id='tela';L.DomEvent.disableClickPropagation(d);b.onclick=()=>{regiao='';if(aba==='cidades')vai('cidades');else inicio()};f.onclick=()=>cheia(!document.body.classList.contains('cheio'));return d}});new Volta({position:'topleft'}).addTo(map);
-const Lista=L.Control.extend({onAdd(){const d=L.DomUtil.create('details','rl');d.id='rl';d.open=innerWidth>820;d.hidden=true;d.innerHTML='<summary>Minha rota</summary><ol></ol>';L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fora)tiraDaRota(b.dataset.fora);else abre(b.dataset.id)});return d}});new Lista({position:'topleft'}).addTo(map);
+const Volta=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','volta-m'),b=L.DomUtil.create('button','bmapa',d),f=L.DomUtil.create('button','bmapa',d);b.textContent='Centralizar mapa';f.textContent='Tela cheia';f.id='tela';L.DomEvent.disableClickPropagation(d);b.onclick=()=>{regiao='';if(aba==='cidades')vai('cidades');else inicio()};f.onclick=()=>cheia(!document.body.classList.contains('cheio'));return d}});new Volta({position:'topleft'}).addTo(map);
+/* lista da rota sobre o mapa: muda de lugar, amplia e abre em tela cheia */
+const IC=d=>`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`,IMAIS=IC('M11 2h5v5M16 2l-6 6M7 16H2v-5M2 16l6-6'),IMENOS=IC('M15 7h-4V3M11 7l5-5M3 11h4v4M7 11l-5 5');
+let onde={};try{onde=JSON.parse(localStorage.getItem('mapa-lista'))||{}}catch{}
+const RL=document.createElement('section');RL.id='rl';RL.className='rl'+(innerWidth>820?'':' fechada');RL.hidden=true;RL.setAttribute('aria-label','Minha rota');
+RL.innerHTML='<div class="rlt"><button class="nome" title="Arraste para mudar de lugar. Toque para abrir ou fechar.">Minha rota</button><button class="chx">Tela cheia</button><button class="amp"></button></div><ol></ol><span class="canto" title="Arraste para mudar o tamanho"></span>';
+L.DomEvent.disableClickPropagation(RL);L.DomEvent.disableScrollPropagation(RL);map.getContainer().append(RL);
+const guardaLista=()=>{try{localStorage.setItem('mapa-lista',JSON.stringify(onde))}catch{}};
+// aplica tamanho e lugar sem deixar a lista sair do mapa
+function ajeita(){
+  if(RL.classList.contains('tc'))return;const m=map.getContainer(),W=m.clientWidth,H=m.clientHeight,s=RL.style,aberta=!RL.classList.contains('fechada'),g=!!onde.g&&aberta;
+  RL.classList.toggle('gr',g);s.width=g?Math.min(onde.w||400,W-20)+'px':'';s.height=g&&onde.h?Math.min(onde.h,H-20)+'px':'';s.maxHeight=H-20+'px';s.left=s.top='';
+  const x=onde.x??RL.offsetLeft,y=onde.y??RL.offsetTop;s.left=Math.max(0,Math.min(x,W-RL.offsetWidth-(onde.x==null?10:0)))+'px';s.top=Math.max(0,Math.min(y,H-RL.offsetHeight-(onde.y==null?10:0)))+'px';
+  const a=RL.querySelector('.amp'),r=g?'Diminuir a lista':'Ampliar a lista';if(a.title!==r){a.title=r;a.setAttribute('aria-label',r);a.innerHTML=g?IMENOS:IMAIS}RL.querySelector('.nome').setAttribute('aria-expanded',aberta)}
+let saiT=0;function telaRota(v,ja){
+  const c=RL.classList,fora=[map.getContainer(),$('#barra'),$('aside')],b=RL.querySelector('.chx');clearTimeout(saiT);
+  if(v){document.body.append(RL);fora.forEach(e=>e.inert=true);c.remove('sai');c.add('tc');b.textContent='Sair da tela cheia';b.focus({preventScroll:true});if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});return}
+  if(!c.contains('tc'))return;fora.forEach(e=>e.inert=false);c.add('sai');
+  if(document.fullscreenElement&&!document.body.classList.contains('cheio'))document.exitFullscreen().catch(()=>{});
+  saiT=setTimeout(()=>{c.remove('tc','sai');b.textContent='Tela cheia';map.getContainer().append(RL);ajeita();if(!RL.hidden)b.focus({preventScroll:true})},ja||calm?0:280)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&RL.classList.contains('tc')&&!RL.classList.contains('sai'))telaRota(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&RL.classList.contains('tc'))telaRota(false)});
+RL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RL.classList.contains('leva'))return;const c=RL.classList;
+  if(b.matches('.nome')){if(!c.contains('tc')){c.toggle('fechada');ajeita()}}
+  else if(b.matches('.amp')){onde.g=!(onde.g&&!c.contains('fechada'));delete onde.w;delete onde.h;c.remove('fechada');ajeita();guardaLista()}
+  else if(b.matches('.chx'))telaRota(!c.contains('tc'));
+  else if(b.dataset.fora)tiraDaRota(b.dataset.fora);
+  else{telaRota(false,true);abre(b.dataset.id)}});
+{const arrasta=(alvo,faz)=>{let a=null;alvo.addEventListener('pointerdown',e=>{if(e.button||RL.classList.contains('tc'))return;a={id:e.pointerId,x:e.clientX,y:e.clientY,l:RL.offsetLeft,t:RL.offsetTop,w:RL.offsetWidth,h:RL.offsetHeight,on:false}});
+    addEventListener('pointermove',e=>{if(!a||e.pointerId!==a.id)return;const dx=e.clientX-a.x,dy=e.clientY-a.y;if(!a.on){if(Math.hypot(dx,dy)<6)return;a.on=true;alvo.setPointerCapture(e.pointerId);RL.classList.add('leva')}faz(a,dx,dy);ajeita()});
+    const fim=()=>{if(a?.on){onde.x=RL.offsetLeft;onde.y=RL.offsetTop;guardaLista();setTimeout(()=>RL.classList.remove('leva'),0)}a=null};addEventListener('pointerup',fim);addEventListener('pointercancel',fim)};
+  arrasta(RL.querySelector('.rlt'),(a,dx,dy)=>{onde.x=a.l+dx;onde.y=a.t+dy});
+  arrasta(RL.querySelector('.canto'),(a,dx,dy)=>{const m=map.getContainer();onde.x=a.l;onde.y=a.t;onde.g=true;onde.w=Math.max(230,Math.min(a.w+dx,m.clientWidth-a.l));onde.h=Math.max(150,Math.min(a.h+dy,m.clientHeight-a.t))});
+  RL.querySelector('.nome').addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!d||RL.classList.contains('tc'))return;e.preventDefault();e.stopPropagation();onde.x=RL.offsetLeft+d[0];onde.y=RL.offsetTop+d[1];ajeita();onde.x=RL.offsetLeft;onde.y=RL.offsetTop;guardaLista()});
+  new ResizeObserver(ajeita).observe(map.getContainer())}
 const Add=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','');b.id='add';L.DomEvent.disableClickPropagation(b);b.onclick=noAdd;return b}});new Add({position:'bottomright'}).addTo(map);
 
-const VERSAO='20261226-8',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
+const VERSAO='20261226-9',HASH0=location.hash.startsWith('#rota=')?location.hash:'';
 fetch('versao.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==VERSAO&&!location.search.includes(v))location.replace(location.pathname+'?v='+v+(HASH0||location.hash))}).catch(()=>{});
 const pega=u=>fetch(u+'?v='+VERSAO).then(r=>{if(!r.ok)throw Error(u);return r.json()});
 Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
