@@ -5,7 +5,7 @@ Mapa interativo para planejar uma viagem pela Itália.
 **Abrir o site:** https://w4rcode.github.io/italy-map/
 
 - Mapa de ruas com as 20 regiões e quase 10 mil cidades e localidades
-- 57 cidades com fotos e 256 pontos turísticos
+- Fotos das cidades e 256 pontos turísticos
 - Toque em restaurante, museu, loja ou estação para ver endereço, horário e site, quando existem
 - "Como chegar" traça uma rota só, com trem e ônibus juntos, tempo, empresa, estações e preço quando disponível
 - Tela cheia, rota própria e distâncias
