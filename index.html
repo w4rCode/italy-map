@@ -47,7 +47,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 
 .gal{position:relative;margin-top:16px}.fita{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.fita::-webkit-scrollbar{display:none}
 .fita figure{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}.fita figcaption{padding:8px 74px 8px 0;font-weight:700}
-.fita button{display:block;width:100%;border:0;padding:0;aspect-ratio:3/2;background-color:var(--line);background-repeat:no-repeat}
+.fita button{display:block;width:100%;border:0;padding:0;aspect-ratio:3/2;background-color:var(--line);position:relative;overflow:hidden;color:var(--soft)}
+.fita img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.fita .ok img{opacity:1}.fita .ok span{display:none}
+#gimg{background-size:cover;background-position:center}
 .seta{position:absolute;top:calc(50% - 20px);transform:translateY(-50%);width:44px;height:52px;border:0;padding:0;background:#06212bcc;color:#fff;font-size:30px;line-height:1}.seta.e{left:0}.seta.d{right:0}.seta:hover{background:#06212b}
 .conta{position:absolute;right:0;bottom:9px;color:var(--soft);font-size:14px}
 .res0{margin-top:14px}.fi{margin:14px 0 0}.fi div{padding:10px 0;border-top:1px solid var(--line)}.fi dt{font-weight:700}.fi dd{margin:2px 0 0}
@@ -90,9 +92,8 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:10px 0;bo
 const $=s=>document.querySelector(s), P=$('#painel');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const nf=n=>n.toLocaleString('pt-BR'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const COMBINADO=[['roma',''],['salerno','trem'],['matera','ônibus'],['alberobello','trem'],['taormina','voo'],['siracusa','trem'],['olbia','voo'],['roma','voo']];
 let D, by={}, rota, aba='cidades', cidade=null, de='roma', ate='florenca', calc=false, FT={}, LUG=[], EST=null;
-const guarda=()=>{try{localStorage.setItem('italia-trem',JSON.stringify({rota,de,ate,calc}))}catch{}};
+const guarda=()=>{try{localStorage.setItem('mapa-italia',JSON.stringify({rota,de,ate,calc}))}catch{}};
 
 /* mapa */
 const map=L.map('map',{zoomSnap:.25,minZoom:5,maxZoom:19,wheelPxPerZoomLevel:90,zoomControl:false,maxBoundsViscosity:.8,zoomAnimation:!calm,fadeAnimation:!calm});
@@ -216,8 +217,7 @@ function vCidades(){
 
 const parte=r=>r==='Sicília'?'Sul, na ilha da Sicília':r==='Sardenha'?'Ilha da Sardenha, que entra no grupo do sul':/Toscana|Úmbria|Lácio|Marcas/.test(r)?'Centro':/Campânia|Basilicata|Puglia|Calábria/.test(r)?'Sul':'Norte';
 const mor=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+(n<2e6?' milhão de':' milhões de'):n>=1e4?nf(Math.round(n/1e3))+' mil':nf(n);
-// as fotos de cada cidade ficam juntas em um arquivo: 4 colunas, uma linha por lugar
-const fundoFoto=([k,i])=>{const [c,l]=k.split('/');if(l==='capa')return`background:url(img/f-${c}.jpg) center/cover`;const n=by[c].p.length+1,y=l==='c'?0:+l+1;return`background-image:url(img/p-${c}.jpg);background-size:400% ${n*100}%;background-position:${i*100/3}% ${n>1?y*100/(n-1):0}%`};
+const arq=([k,i])=>k.endsWith('/capa')?`img/f-${k.split('/')[0]}.jpg`:`img/foto/${k.replace('/','-')}-${i}.jpg`;
 // cidade: capa, duas fotos dela e uma de cada ponto turístico até fechar 6
 function fotosDe(k){
   const [id,l]=k.split('/'),c=by[id],un=(q,i,n)=>({f:FT[q][i],s:[q,i],n});
@@ -227,8 +227,8 @@ function fotosDe(k){
   const pr=(FT[k]||[]).map((x,i)=>un(k,i,donos[x[2]]));pr.slice(0,2).forEach(poe);
   for(const v of[0,1,2,3])c.p.forEach((p,j)=>{if(v||o.length<6)FT[id+'/'+j]?.[v]&&(v===0||o.length<6)&&poe(un(id+'/'+j,v,p.n))});
   pr.forEach(poe);return o}
-const galeria=k=>{const f=fotosDe(k),cid=by[k.split('/')[0]];return f.length?`<div class="gal"><div class="fita" tabindex="0" aria-label="Fotos, arraste para o lado">${f.map((x,i)=>`<figure><button data-f="${esc(k)}" data-n="${i}" aria-label="Ampliar foto ${i+1} de ${f.length}: ${esc(x.n||curto(cid))}" style="${fundoFoto(x.s)}"></button><figcaption>${esc(x.n||curto(cid))}</figcaption></figure>`).join('')}</div>${f.length>1?`<button class="seta e" data-g="-1" aria-label="Foto anterior">‹</button><button class="seta d" data-g="1" aria-label="Próxima foto">›</button><p class="conta"><span>1</span> de ${f.length}</p>`:''}</div>`:''};
-let gk,gi;const grande=(k,i)=>{const f=fotosDe(k);gk=k;gi=(i+f.length)%f.length;const x=f[gi];$('#gimg').style.cssText=fundoFoto(x.s);$('#gtx').innerHTML=`<b>${esc(x.n||curto(by[k.split('/')[0]]))}</b> (${gi+1} de ${f.length}). Foto: ${esc(x.f[0])}${x.f[1]?', '+esc(x.f[1]):''}. <a href="${esc(x.f[2])}" target="_blank" rel="noopener">Ver original</a>`;if(!$('#gde').open)$('#gde').showModal()};
+const galeria=k=>{const f=fotosDe(k),cid=by[k.split('/')[0]];return f.length?`<div class="gal"><div class="fita" tabindex="0" aria-label="Fotos, arraste para o lado">${f.map((x,i)=>`<figure><button data-f="${esc(k)}" data-n="${i}" aria-label="Ampliar foto ${i+1} de ${f.length}: ${esc(x.n||curto(cid))}"><img src="${arq(x.s)}" alt="" width="500" height="333"${i>1?' loading="lazy"':''}><span>Carregando a foto…</span></button><figcaption>${esc(x.n||curto(cid))}</figcaption></figure>`).join('')}</div>${f.length>1?`<button class="seta e" data-g="-1" aria-label="Foto anterior">‹</button><button class="seta d" data-g="1" aria-label="Próxima foto">›</button><p class="conta"><span>1</span> de ${f.length}</p>`:''}</div>`:''};
+let gk,gi;const grande=(k,i)=>{const f=fotosDe(k);gk=k;gi=(i+f.length)%f.length;const x=f[gi];{const g=$('#gimg');g.style.backgroundImage=`url(${arq(x.s)})`;const m=x.f[2].match(/File:(.+)$/),im=new Image(),w=k+gi;g.dataset.w=w;if(m){im.onload=()=>{if(g.dataset.w===w)g.style.backgroundImage=`url("${im.src}")`};im.src='https://commons.wikimedia.org/wiki/Special:FilePath/'+m[1]+'?width=1280'}}$('#gtx').innerHTML=`<b>${esc(x.n||curto(by[k.split('/')[0]]))}</b> (${gi+1} de ${f.length}). Foto: ${esc(x.f[0])}${x.f[1]?', '+esc(x.f[1]):''}. <a href="${esc(x.f[2])}" target="_blank" rel="noopener">Ver original</a>`;if(!$('#gde').open)$('#gde').showModal()};
 let gx=null;$('#gimg').onpointerdown=e=>gx=e.clientX;$('#gimg').onpointerup=e=>{if(gx!==null&&Math.abs(e.clientX-gx)>40)grande(gk,gi+(e.clientX<gx?1:-1));gx=null};$('#gimg').onpointercancel=()=>gx=null;
 $('#gde').onkeydown=e=>{if(e.key==='ArrowRight')grande(gk,gi+1);if(e.key==='ArrowLeft')grande(gk,gi-1)};
 $('#gant').onclick=()=>grande(gk,gi-1);$('#gpro').onclick=()=>grande(gk,gi+1);$('#gfec').onclick=()=>$('#gde').close();$('#gde').onclick=e=>{if(e.target===$('#gde'))$('#gde').close()};
@@ -287,13 +287,13 @@ function vRota(ajusta){
   ${calc&&rota.length>1?`<section id="resumo"><h2>Distância da rota</h2><div class="res"><strong>${nf(tot)} km</strong><p>${rota.length} paradas, ${ts.length} ${ts.length>1?'trechos':'trecho'}</p></div>
   <table><tbody>${ts.map((t,i)=>`<tr><td>${esc(curto(acha(rota[i][0])))} → ${esc(curto(acha(rota[i+1][0])))}<small>${esc(t.como)}</small></td><td>${nf(t.km)} km</td></tr>`).join('')}</tbody><tfoot>${Object.keys(por).length>1?Object.entries(por).map(([g,k])=>`<tr><td>${g==='estrada'?'Por estrada':'De '+esc(g==='voo'?'avião':g)}</td><td>${nf(k)} km</td></tr>`).join(''):''}<tr><td>Total</td><td>${nf(tot)} km</td></tr></tfoot></table>
   <button class="bt" id="copia">Copiar a lista</button><p class="txt" style="font-size:14px;margin-top:10px">Os km por estrada são aproximados.</p></section>`:''}
-  <button class="bt v" id="limpa">Começar do zero</button><button class="bt v" id="zera">Voltar à rota inicial</button><p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p>`,ajusta!==false);
+  ${rota.length?'<button class="bt v" id="limpa">Começar do zero</button>':''}<p class="txt" style="margin-top:14px">A rota fica salva neste aparelho.</p>`,ajusta!==false);
   const sug=()=>{const l=procura($('#nova').value);$('#sug').hidden=!l.length;$('#sug').innerHTML=l.map(o=>`<button data-a="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')};
   $('#nova').oninput=sug;$('#nova').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sug button')?.click()}};
   const lig=(s,f)=>{const e=$(s);if(e)e.onclick=f};
   lig('#calcula',()=>{calc=true;guarda();vRota();$('#resumo').scrollIntoView({behavior:calm?'auto':'smooth'})});
   lig('#ordena',()=>{ordena();calc=true;muda()});
-  lig('#limpa',()=>{rota=[];calc=false;muda()});lig('#zera',()=>{rota=COMBINADO.map(r=>[...r]);muda()});
+  lig('#limpa',()=>{rota=[];calc=false;muda()});
   lig('#copia',async e=>{const x='Minha rota\n'+ts.map((t,i)=>`${curto(acha(rota[i][0]))} → ${curto(acha(rota[i+1][0]))}: ${nf(t.km)} km (${t.como})`).join('\n')+`\nTotal: ${nf(tot)} km`;try{await navigator.clipboard.writeText(x);e.target.textContent='Copiado'}catch{e.target.textContent='Não deu para copiar'}});
   risca(calc?ts:rota.slice(1).map((r,i)=>({reta:true,ls:[[rota[i][0],r[0]].map(acha).map(c=>[c.lat,c.lon])]})),ajusta!==false);
 }
@@ -322,6 +322,9 @@ P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(d.c)abre(d.c,d.i!=null?+d.i:null);else if(d.p!=null)foca(+d.p);
   else if(d.s!=null)troca(+d.s);else if(d.b!=null)troca(+d.b+1);
   else if(d.x!=null){rota.splice(+d.x,1);muda()}});
+// foto que falha tenta de novo até três vezes
+P.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.parentNode.classList.add('ok')},true);
+P.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=+(m.dataset.t||0)+1,u=m.src.split('?')[0];m.dataset.t=n;if(n<4)setTimeout(()=>m.src=u+'?t='+n,n*900);else if(m.nextElementSibling)m.nextElementSibling.textContent='A foto não abriu. Confira a internet.'},true);
 P.addEventListener('scroll',e=>{const f=e.target;if(f.matches?.('.fita')){const s=f.parentNode.querySelector('.conta span');if(s)s.textContent=Math.round(f.scrollLeft/f.clientWidth)+1}},true);
 P.addEventListener('change',e=>{const m=e.target.dataset.m;if(m!=null){rota[m][1]=e.target.value;muda();$('#modo-'+m)?.focus()}});
 for(const k of['cidades','rota','dist'])$('#t-'+k).onclick=()=>vai(k);
@@ -332,8 +335,8 @@ Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estrada
   D=d;FT=f;LUG=l;if(e){EST={pt:{},viz:{}};for(const [a,b,k,g] of e){EST.pt[a]=g[0];EST.pt[b]=g.at(-1);(EST.viz[a]??=[]).push([b,k,g,false]);(EST.viz[b]??=[]).push([a,k,g,true])}}
   for(const c of D.cidades)by[c.id]=c;
   for(const e of D.trilhos){(viz[e.a]??=[]).push([e.b,e]);(viz[e.b]??=[]).push([e.a,e])}
-  let s={};try{s=JSON.parse(localStorage.getItem('italia-trem'))||{}}catch{}
-  rota=Array.isArray(s.rota)&&s.rota.every(r=>Array.isArray(r)&&acha(r[0]))?s.rota:COMBINADO.map(r=>[...r]);calc=s.calc!==false;if(by[s.de])de=s.de;if(by[s.ate])ate=s.ate;
+  let s={};try{s=JSON.parse(localStorage.getItem('mapa-italia'))||{}}catch{}
+  rota=Array.isArray(s.rota)&&s.rota.every(r=>Array.isArray(r)&&acha(r[0]))?s.rota:[];calc=s.calc!==false;if(by[s.de])de=s.de;if(by[s.ate])ate=s.ate;
   for(const e of D.trilhos){L.polyline(e.g,{pane:'trilho',color:'#10303b',weight:e.t?5.5:4,opacity:.75,interactive:false}).addTo(trilhos);L.polyline(e.g,{pane:'trilho',color:'#ffd23f',weight:e.t?3:1.8,interactive:false,dashArray:e.t?null:'6 4'}).addTo(trilhos)}
   pinos();const h=location.hash.slice(1);if(by[h])abre(h);else vCidades();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(by[h]&&h!==cidade)abre(h)});
