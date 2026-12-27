@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Itália de trem</title>
+<title>Mapa da Itália</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Oranienbaum&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#06212b);--ink:light-dark(#10303b,#e9f3f5);--soft:light-dark(#4a6570,#a9c3cb);--line:light-dark(#cfdde1,#1f4552);--sea:#0b4a5e;--pink:light-dark(#b81f55,#ff8db3);--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -16,7 +17,7 @@ h1,h2{font-family:Oranienbaum,Georgia,serif;font-weight:400;line-height:1.05;mar
 p{margin:0}a{color:inherit;text-underline-offset:3px}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-#map{height:100%;background:#10213f;isolation:isolate}
+#map{height:100%;background:#d6e6ee;isolation:isolate}
 aside{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
 nav{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sea);color:#fff}
 nav button{border:0;background:none;color:#fff;min-height:54px;font-weight:600}nav button[aria-pressed=true]{background:var(--sun);color:#10303b}
@@ -61,6 +62,25 @@ dialog nav{grid-template-columns:repeat(3,1fr)}
 .sug{border:1.5px solid var(--soft);border-top:0}.sug button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:46px;align-items:center;border:0;border-bottom:1px solid var(--line);background:var(--bg);text-align:left;padding:6px 12px}.sug button:hover,.sug button:first-child{background:var(--line)}
 .sug small{color:var(--soft)}
 table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-left:10px}td small{display:block;color:var(--soft);font-size:14px}tfoot td{border:0;font-weight:700}tfoot tr:last-child td{font-size:20px;border-top:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:44px;padding:6px 14px;border:1.5px solid var(--soft);background:none;font-weight:600}.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chips i{display:inline-block;width:18px;height:4px;margin-right:8px;vertical-align:middle;background:var(--k)}.chips [aria-pressed=true] i{outline:1.5px solid #fff}
+.via{border-top:1px solid var(--line);padding:14px 0}.via h3{margin:0;font-size:18px;line-height:1.3;display:flex;justify-content:space-between;gap:12px}.via h3 span{white-space:nowrap}.via p{margin-top:3px}.via small{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.via a{font-weight:700;color:var(--pink)}
+.perna{border-left:4px solid var(--k,#0b4a5e);padding:2px 0 2px 14px;margin:12px 0}.troca{color:var(--soft);font-size:14px;margin:0 0 0 18px}
+.campo{position:relative}.campo .sug{position:absolute;z-index:5;left:0;right:0;background:var(--bg)}
+.foto1{margin:16px 0 0}.foto1 img{display:block;width:100%;max-height:300px;object-fit:cover;background:var(--line)}.foto1 figcaption{font-size:14px;color:var(--soft);padding-top:6px}
+.reg{columns:2;column-gap:20px}.reg li{break-inside:avoid}
+#fecha{display:none}
+.cheio{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+.cheio aside{display:none}
+.cheio.info aside{display:grid;position:fixed;z-index:1200;right:12px;top:12px;bottom:12px;height:auto;width:min(380px,calc(100vw - 24px));background:var(--bg);box-shadow:0 6px 30px #0006}
+.cheio.info aside>nav{display:none}.cheio.info aside{grid-template-rows:minmax(0,1fr)}
+.cheio.info #fecha{display:block;position:absolute;z-index:3;right:0;top:0;width:52px;height:52px;border:0;background:var(--sea);color:#fff;font-size:26px;line-height:1}
+.cheio.info #painel{padding-top:30px}.cheio.info #painel h1{padding-right:44px}
+#cred{padding:22px 22px 0;max-height:86vh;overflow:auto;width:min(94vw,560px)}#cred p{padding:10px 0 0}#cred nav{margin:18px -22px 0;grid-template-columns:1fr}
+.alvo{display:grid;place-items:center}.alvo i{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#b81f55;border:3px solid #fff;box-shadow:0 1px 5px #0009}
+.bmapa{display:block;min-height:44px;padding:8px 14px;border:0;background:var(--sun);color:#10303b;font-weight:700;box-shadow:0 1px 5px #0004}.bmapa+.bmapa{margin-top:8px;background:#fff}
+.leaflet-container .leaflet-control-attribution{font-size:11px;background:#fffc;padding:1px 6px}.leaflet-control-attribution button{border:0;background:none;padding:0;font-size:11px;text-decoration:underline}
 /* mapa */
 .leaflet-container{font:15px/1.4 Figtree,system-ui,sans-serif}
 .pin{display:grid;place-items:center}.pin i{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #10303b;box-shadow:0 0 0 1.5px #fff}
@@ -82,11 +102,20 @@ table{width:100%;border-collapse:collapse;margin-top:8px}td,th{padding:10px 0;bo
 <body>
 <div id="map" role="application" aria-label="Mapa da Itália"></div>
 <aside>
-  <nav aria-label="Seções"><button id="t-cidades" aria-pressed="true">Cidades</button><button id="t-rota" aria-pressed="false">Minha rota</button><button id="t-dist" aria-pressed="false">Distâncias</button></nav>
-  <div id="painel" tabindex="-1"><h1>Itália de trem</h1><p class="txt" id="carga">Carregando o mapa…</p></div>
+  <button id="fecha" aria-label="Fechar o painel">×</button>
+  <nav aria-label="Seções"><button id="t-cidades" aria-pressed="true">Mapa da Itália</button><button id="t-chegar" aria-pressed="false">Como chegar</button><button id="t-trens" aria-pressed="false">Trens</button><button id="t-onibus" aria-pressed="false">Ônibus</button><button id="t-rota" aria-pressed="false">Minha rota</button><button id="t-dist" aria-pressed="false">Distâncias</button></nav>
+  <div id="painel" tabindex="-1"><h1>Mapa da Itália</h1><p class="txt" id="carga">Carregando o mapa…</p></div>
 </aside>
 <dialog id="gde" aria-label="Foto grande"><div id="gimg"></div><p id="gtx"></p><nav><button id="gant">Anterior</button><button id="gpro">Próxima</button><button id="gfec">Fechar</button></nav></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js"></script>
+<dialog id="cred" aria-labelledby="crt"><h2 id="crt">De onde vêm os dados</h2>
+<p>Mapa de ruas e lugares: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, servido por <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, com <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> e <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.</p>
+<p>Horários de trem: dados abertos da Trenitalia e da Italo, organizados por <a href="https://github.com/deryclem" target="_blank" rel="noopener">deryclem</a> (CC BY 4.0), Trenord, EAV e ARST.</p>
+<p>Horários de ônibus: FlixBus e empresas regionais, reunidos por <a href="https://busone.app" target="_blank" rel="noopener">BusOne</a> e <a href="https://mobilitydatabase.org" target="_blank" rel="noopener">Mobility Database</a>. Uso sem fins comerciais.</p>
+<p>Cidades: <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a>, Wikidata e limites do ISTAT por <a href="https://github.com/openpolis/geojson-italy" target="_blank" rel="noopener">openpolis</a> (CC BY 4.0). Textos e fotos: Wikipédia e Wikimedia Commons, com o autor em cada foto.</p>
+<nav><button id="crf">Fechar</button></nav></dialog>
 <script>
 {
 const $=s=>document.querySelector(s), P=$('#painel');
@@ -98,30 +127,17 @@ const guarda=()=>{try{localStorage.setItem('mapa-italia',JSON.stringify({rota,de
 /* mapa */
 const map=L.map('map',{zoomSnap:.25,minZoom:5,maxZoom:19,wheelPxPerZoomLevel:90,zoomControl:false,maxBoundsViscosity:.8,zoomAnimation:!calm,fadeAnimation:!calm});
 L.control.zoom({position:'topright',zoomInTitle:'Aproximar',zoomOutTitle:'Afastar'}).addTo(map);
-map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Satélite: <a href="https://cloudless.eox.at">EOxCloudless</a> por EOX (dados Copernicus Sentinel 2024) | Ruas: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Cidades: <a href="https://www.geonames.org">GeoNames</a>');
+map.attributionControl.setPrefix(false).addAttribution('<button id="creditos">Créditos</button>');
+$('#creditos').onclick=()=>$('#cred').showModal();$('#crf').onclick=()=>$('#cred').close();
 const un=(x,y)=>L.CRS.EPSG3857.unproject(L.point(x,y)), cx=b=>L.latLngBounds(un(b[0],b[1]),un(b[2],b[3]));
-const SAT=[690000,4300000,2110000,5990000], NX=4, NY=5;
-map.setMaxBounds(cx(SAT));
+map.setMaxBounds([[31,-6],[52,32]]);
 let quadro=null; // último enquadramento, refeito quando a tela muda de tamanho
 const enquadra=(b,o={})=>{quadro=[b,o];if(map.getSize().x>40)map.fitBounds(b,{animate:!calm&&!document.hidden,...o})};
 map.on('dragstart',()=>quadro=null);map.getContainer().addEventListener('wheel',()=>quadro=null,{passive:true});
 const inicio=()=>enquadra([[36.7,6.8],[46.9,18.4]],{padding:[6,6]}); inicio();
-for(const [n,z] of [['base',200],['alta',210],['ruas',220],['perto',230],['trilho',400],['via',410]])map.createPane(n).style.zIndex=z;
-L.imageOverlay('img/italia.jpg',cx(SAT),{pane:'base'}).addTo(map);
-const partes=[];
-for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const w=(SAT[2]-SAT[0])/NX,h=(SAT[3]-SAT[1])/NY;partes.push({b:cx([SAT[0]+i*w,SAT[3]-(j+1)*h,SAT[0]+(i+1)*w,SAT[3]-j*h]),u:`img/s${i}${j}.jpg`})}
-const alta=()=>{if(map.getZoom()>=7.5)for(const p of partes)if(!p.l&&map.getBounds().intersects(p.b))p.l=L.imageOverlay(p.u,p.b,{pane:'alta'}).addTo(map)};
-const trilhos=L.layerGroup().addTo(map), via=L.layerGroup().addTo(map), pontos=L.layerGroup().addTo(map), ruas=L.layerGroup().addTo(map);
-const perto_=L.layerGroup().addTo(map);let folhaDe=null;
-let marcas=[], mp=[], extras=[];
-// mapa de perto: um arquivo por cidade, com um quadrado de 1000 px por ponto turístico
-function dePerto(ja){
-  const c=by[cidade];if(!c||c.x||(!ja&&map.getZoom()<15.5)||folhaDe===cidade)return;folhaDe=cidade;perto_.clearLayers();
-  const id=cidade,im=new Image();im.onload=()=>c.p.forEach((p,i)=>{const k=document.createElement('canvas');k.width=k.height=1000;k.getContext('2d').drawImage(im,0,-1000*i);k.toBlob(b=>{
-    if(cidade!==id)return;const q=L.CRS.EPSG3857.project(L.latLng(p.lat,p.lon)),u=URL.createObjectURL(b);
-    p.o=L.imageOverlay(u,cx([q.x-382,q.y-382,q.x+382,q.y+382]),{pane:'perto',zIndex:i===atual?9:1}).addTo(perto_).on('load remove',e=>e.type==='remove'&&URL.revokeObjectURL(u))})});
-  im.onerror=()=>folhaDe=null;im.src=`img/d-${id}.png`;
-}
+map.createPane('via').style.zIndex=410;
+const via=L.layerGroup().addTo(map), pontos=L.layerGroup().addTo(map), alvo=L.layerGroup().addTo(map);
+let marcas=[], mp=[];
 let atual=null;
 
 /* nomes: esconde os que se sobrepõem, os mais importantes primeiro */
@@ -138,23 +154,132 @@ function nomes(){
     if(cruza(r,m)||r.right>o.right-4){e.classList.add('e');r=s.getBoundingClientRect();if(cruza(r,m)||r.left<o.left+4){e.classList.remove('e');e.classList.add('h');continue}}
     feitos.push(r)}
 }
-const fundo=()=>{const r=by[cidade]?.m&&map.getZoom()>=13.25;for(const n of['base','alta'])map.getPane(n).style.display=r?'none':'';map.getContainer().style.background=r?'#f1eee8':''};
-map.on('zoomend moveend',()=>{alta();dePerto();const f=cidade&&map.getZoom()>=12;if(f)trilhos.remove();else trilhos.addTo(map);fundo();map.getContainer().classList.toggle('longe',map.getZoom()<6);nomes()});
+map.on('zoomend moveend',()=>{map.getContainer().classList.toggle('longe',map.getZoom()<6);nomes()});
 
 const icone=(c,n,num)=>L.divIcon({className:'pin '+c,iconSize:[34,34],html:`<i>${num||''}</i><span>${esc(n)}</span>`});
 const curto=c=>c.n.split(',')[0].replace(' e Locorotondo','');
 /* qualquer cidade da Itália: o id guarda nome, província e posição */
-const lid=l=>'@'+l.join('|');
-function acha(id){if(by[id])return by[id];if(typeof id!=='string'||id[0]!=='@')return null;const [n,u,a,o]=id.slice(1).split('|');if(!n||!isFinite(a)||!isFinite(o)||!a||!o)return null;return by[id]={id,n,r:u||'',lat:+a,lon:+o,b:n,x:true,p:[]}}
+const lid=l=>'@'+l.slice(0,4).join('|');
+function acha(id){if(by[id])return by[id];if(typeof id!=='string'||id[0]!=='@')return null;const [n,u,a,o]=id.slice(1).split('|');if(!n||!isFinite(a)||!isFinite(o)||!a||!o)return null;const i=LI[id],l=LUG[i],pv=REG.prov[u];return by[id]={id,n,r:pv?pv[0]:'',pv:pv?pv[1]:'',lat:+a,lon:+o,b:n,x:true,p:[],i,l}}
 const sem=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function procura(q,max=8){q=sem(q.trim());if(!q)return[];const a=[],b=[];
   for(const c of D.cidades){const s=sem(c.n+' '+c.b);if(s.startsWith(q))a.push([c.id,c.n,c.r]);else if(s.includes(q))b.push([c.id,c.n,c.r])}
-  if(q.length>1)for(const l of LUG){if(a.length>=max*3)break;const s=sem(l[0]);if(s.startsWith(q))a.push([lid(l),l[0],l[1]]);else if(b.length<max&&s.includes(q))b.push([lid(l),l[0],l[1]])}
+  if(q.length>1)for(let i=0;i<LUG.length;i++){const l=LUG[i];if(FEAT[i])continue;if(a.length>=max*3)break;const s=sem(l[0]);if(s.startsWith(q))a.push([lid(l),l[0],(REG.prov[l[1]]||[l[1]])[0]]);else if(b.length<max&&s.includes(q))b.push([lid(l),l[0],(REG.prov[l[1]]||[l[1]])[0]])}
   const pr=x=>(sem(x[1])===q?0:x[0][0]==='@'?2:1);return a.sort((x,y)=>pr(x)-pr(y)).concat(b).slice(0,max)}
+// sem o mapa vetorial, as cidades principais viram marcadores comuns
 function pinos(){
-  marcas.forEach(m=>m.remove()); const na=new Set(rota.map(r=>r[0])), pr=c=>na.has(c.id)?0:TOPO.includes(c.id)?1:2;
-  marcas=[...D.cidades,...[...na].filter(i=>i[0]==='@').map(acha)].sort((a,b)=>pr(a)-pr(b)).map(c=>{const m=L.marker([c.lat,c.lon],{icon:icone(na.has(c.id)?'r':'',curto(c),na.has(c.id)?rota.findIndex(r=>r[0]===c.id)+1:''),title:c.n,alt:c.n,zIndexOffset:na.has(c.id)?500:0}).addTo(map).on('click',()=>abre(c.id));m.id=c.id;return m});
+  marcas.forEach(m=>m.remove());const na=[...new Set(rota.map(r=>r[0]))].map(acha).filter(Boolean),cs=gl?na:[...na,...D.cidades.filter(c=>!naRota(c.id))];
+  marcas=cs.map(c=>{const q=naRota(c.id),m=L.marker([c.lat,c.lon],{icon:icone(q?'r':'',curto(c),q?rota.findIndex(r=>r[0]===c.id)+1:''),title:c.n,alt:c.n,zIndexOffset:q?500:0}).addTo(map).on('click',()=>toca(c.id));m.id=c.id;return m});
   nomes();
+}
+
+/* mapa de ruas: tudo o que aparece nele pode ser clicado */
+let gl=null, REG, LI={}, FEAT={}, regiao='';
+const vazio={type:'FeatureCollection',features:[]}, CORES=['#b81f55','#d97700','#0b5f7a','#7d97a0'];
+const peso=l=>l[8]*1.1+Math.log10(l[4]+10)*2;
+let temT=null, temB=null;
+function pontosCidades(){
+  const f=[],o=LUG.map((l,i)=>[i,peso(l)]).sort((a,b)=>b[1]-a[1]);let k=0;
+  const poeP=(c,id,n,a,b,z,d,s)=>f.push({type:'Feature',properties:{k:id,n,z,d,s,t:temT?.has(c)?1:0,b:temB?.has(c)?1:0},geometry:{type:'Point',coordinates:[b,a]}});
+  D.cidades.forEach(c=>poeP(REG.cid[c.id][0],c.id,curto(c),c.lat,c.lon,0,1,TOPO.includes(c.id)?-1000+TOPO.indexOf(c.id):-500));
+  for(const [i] of o){if(FEAT[i])continue;const l=LUG[i];k++;poeP(l[7]<0?i:l[7],lid(l),l[0],l[2],l[3],l[7]>=0?10.5:k<90?5:k<350?6.2:k<1200?7.4:k<3200?8.4:9.4,0,k)}
+  return{type:'FeatureCollection',features:f};
+}
+async function ligaMapa(){
+  const osm=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  let s;try{if(!window.maplibregl||!L.maplibreGL)throw 0;const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;s=await fetch('https://tiles.openfreemap.org/styles/liberty').then(r=>{if(!r.ok)throw 0;return r.json()})}catch{osm();return}
+  s.layers=s.layers.filter(l=>l.id!=='building-3d'&&l.id!=='label_state'&&!/^label_country_[23]$/.test(l.id));
+  for(const l of s.layers){if(l.id==='building')delete l.maxzoom;if(/^label_(city|city_capital|town|village)$/.test(l.id))l.minzoom=11.5;const z={poi_r1:14,poi_r7:15,poi_r20:16}[l.id];if(z)l.minzoom=z;
+    if(l.layout?.['text-field']&&/^(label_country|water_name|waterway)/.test(l.id))l.layout['text-field']=['coalesce',['get','name:pt'],['get','name']]}
+  const gj=d=>({type:'geojson',data:d}),fonte=['Noto Sans Bold'];
+  Object.assign(s.sources,{regioes:gj(REG.geo),nreg:gj(centros()),cidades:gj(pontosCidades()),rede:gj(vazio),lig:gj(vazio),ligp:gj(vazio)});
+  const linha=(id,src,w)=>({id,type:'line',source:src,layout:{'line-cap':'round','line-join':'round','line-sort-key':['-',9,['get','c']]},paint:{'line-color':['match',['get','c'],0,CORES[0],1,CORES[1],2,CORES[2],CORES[3]],'line-width':w}});
+  const i=s.layers.findIndex(l=>l.type==='symbol');
+  s.layers.splice(i<0?s.layers.length:i,0,
+    {id:'reg-area',type:'fill',source:'regioes',paint:{'fill-color':'#ffd23f','fill-opacity':0}},
+    {id:'reg-sel',type:'fill',source:'regioes',filter:['==',['get','n'],''],paint:{'fill-color':'#ffd23f','fill-opacity':['interpolate',['linear'],['zoom'],8.5,.26,10,0]}},
+    {id:'reg-linha',type:'line',source:'regioes',paint:{'line-color':'#8a4a63','line-width':['interpolate',['linear'],['zoom'],4,.8,8,1.6],'line-opacity':['interpolate',['linear'],['zoom'],9,.7,11,0]}},
+    linha('rede','rede',['match',['get','c'],0,2.6,1,1.8,1.2]),
+    {id:'lig-b',type:'line',source:'lig',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':6}},linha('lig','lig',3.4));
+  s.layers.push(
+    {id:'reg-nome',type:'symbol',source:'nreg',minzoom:5.2,maxzoom:8,layout:{'text-field':['get','n'],'text-font':fonte,'text-size':['interpolate',['linear'],['zoom'],5,11,8,15],'text-transform':'uppercase','text-letter-spacing':.08,'text-max-width':7},paint:{'text-color':'#8a4a63','text-halo-color':'#fff','text-halo-width':1.6,'text-opacity':.8}},
+    {id:'cid-ponto',type:'circle',source:'cidades',filter:['<=',['get','z'],['zoom']],paint:{'circle-radius':['case',['==',['get','d'],1],5.5,3.4],'circle-color':['case',['==',['get','d'],1],'#ffd23f','#fff'],'circle-stroke-color':'#10303b','circle-stroke-width':['case',['==',['get','d'],1],2.4,1.6]}},
+    {id:'cid-nome',type:'symbol',source:'cidades',maxzoom:11.5,filter:['<=',['get','z'],['zoom']],layout:{'text-field':['get','n'],'text-font':['case',['==',['get','d'],1],['literal',fonte],['literal',['Noto Sans Regular']]],'text-size':['case',['==',['get','d'],1],14,12],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.7,'text-justify':'auto','symbol-sort-key':['get','s'],'text-padding':3},paint:{'text-color':'#10303b','text-halo-color':'#fff','text-halo-width':1.8}},
+    {id:'ligp',type:'circle',source:'ligp',paint:{'circle-radius':['case',['==',['get','o'],1],9,5],'circle-color':['case',['==',['get','o'],1],'#ffd23f','#fff'],'circle-stroke-color':['match',['get','c'],0,CORES[0],1,CORES[1],CORES[2]],'circle-stroke-width':2.6}},
+    {id:'ligp-nome',type:'symbol',source:'ligp',layout:{'text-field':['get','n'],'text-font':fonte,'text-size':['case',['==',['get','o'],1],16,12.5],'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':.8,'text-justify':'auto','symbol-sort-key':['get','s'],'text-padding':3},paint:{'text-color':'#10303b','text-halo-color':'#fff','text-halo-width':2}});
+  const cam=L.maplibreGL({style:s,interactive:false}).addTo(map);gl=cam.getMaplibreMap();window.__gl=gl;
+  gl.on('error',e=>console.warn('mapa',e.error?.message));
+  gl.once('styledata',()=>{modo();pinos()});
+}
+const glPronto=f=>{if(!gl)return;if(gl.isStyleLoaded()||gl.getLayer('cid-ponto'))f();else gl.once('styledata',f)};
+const dado=(s,d)=>glPronto(()=>gl.getSource(s)?.setData(d));
+function centros(){return{type:'FeatureCollection',features:REG.geo.features.map(f=>{let b=null,ba=-1;for(const [r] of f.geometry.coordinates){let a=0,x=0,y=0;for(let i=1;i<r.length;i++){const q=r[i-1][0]*r[i][1]-r[i][0]*r[i-1][1];a+=q;x+=(r[i-1][0]+r[i][0])*q;y+=(r[i-1][1]+r[i][1])*q}if(Math.abs(a)>ba){ba=Math.abs(a);b=[x/3/a,y/3/a]}}return{type:'Feature',properties:f.properties,geometry:{type:'Point',coordinates:b}}})}}
+// o que cada aba mostra no mapa
+function modo(){glPronto(()=>{const t=aba==='trens',b=aba==='onibus',liga=(id,v)=>gl.setLayoutProperty(id,'visibility',v?'visible':'none');
+  const z=['<=',['get','z'],['zoom']],na=rota.map(r=>r[0]),fora=['!',['in',['get','k'],['literal',na]]],sel=(t||b)&&linhas[aba].de;
+  const f=t?['all',z,['==',['get','t'],1]]:b?['all',z,['==',['get','b'],1]]:['all',z,fora];gl.setFilter('cid-ponto',f);gl.setFilter('cid-nome',f);
+  liga('cid-ponto',!sel);liga('cid-nome',!sel);liga('rede',t||b);liga('reg-nome',!(t||b)&&aba!=='chegar');gl.setPaintProperty('rede','line-opacity',sel?.22:.9);
+  gl.setFilter('reg-sel',['==',['get','n'],aba==='cidades'?regiao:'']);
+  if(!sel){gl.getSource('lig').setData(vazio);gl.getSource('ligp').setData(vazio)}})}
+const acerta=(p,cam,f=8)=>gl?gl.queryRenderedFeatures([[p.x-f,p.y-f],[p.x+f,p.y+f]],{layers:cam.filter(l=>gl.getLayer(l))}):[];
+const proj=ll=>gl.project([ll.lng,ll.lat]);
+const POIS=['poi_r1','poi_r7','poi_r20','poi_transit'];
+const pertoDe=(fs,p)=>fs.map(f=>{const q=f.geometry.type==='Point'?gl.project(f.geometry.coordinates):p;return[f,Math.hypot(q.x-p.x,q.y-p.y)]}).sort((a,b)=>a[1]-b[1])[0]?.[0];
+map.on('click',e=>{
+  if(!gl||!D)return;const p=proj(e.latlng),c=pertoDe(acerta(p,['ligp','ligp-nome','cid-ponto','cid-nome']),p);
+  if(c){toca(c.properties.k);return}
+  if(aba==='trens'||aba==='onibus')return;
+  const o=pertoDe(acerta(p,POIS,7),p);
+  if(o){const [x,y]=o.geometry.coordinates,q=o.properties;lugar({n:q['name:pt']||q.name||q['name:latin']||'',tipo:q.subclass||q.class,lat:y,lon:x,osm:osmDe(o.id)});return}
+  if(map.getZoom()>=12.5){lugar({n:'',lat:e.latlng.lat,lon:e.latlng.lng,rua:true});return}
+  if(aba==='cidades'&&map.getZoom()<9){const g=acerta(p,['reg-area'],0)[0];if(g)escolheRegiao(g.properties.n)}
+});
+let mt=0;map.on('mousemove',e=>{if(!gl||e.originalEvent.timeStamp-mt<60)return;mt=e.originalEvent.timeStamp;const p=proj(e.latlng);map.getContainer().style.cursor=acerta(p,['ligp','cid-ponto','cid-nome',...(aba==='trens'||aba==='onibus'?[]:POIS)],6).length?'pointer':''});
+// clicar numa cidade faz o que a aba aberta pede
+function toca(id){
+  if(aba==='trens'||aba==='onibus'){const s=linhas[aba];if(s.de&&s.de!==id){irPara(s.de,id);return}s.de=id;s.q='';vLinhas(aba);return}
+  if(aba==='chegar'){if(!ch.de||(ch.de&&ch.ate))ch={de:id,ate:''};else ch.ate=id;vChegar();return}
+  abre(id);
+}
+function escolheRegiao(n){regiao=n;if(aba!=='cidades'||cidade)vai('cidades',true);else vCidades();modo();
+  if(n){const f=REG.geo.features.find(f=>f.properties.n===n),b=L.latLngBounds();f.geometry.coordinates.forEach(([r])=>r.forEach(([x,y])=>b.extend([y,x])));enquadra(b,{padding:[30,30]})}else inicio()}
+
+/* qualquer lugar do mapa */
+const osmDe=i=>{i=+i;if(!i)return'';const t={1:'N',2:'W',3:'R'}[i%10];return t?t+Math.floor(i/10):''};
+const TIPOS={restaurant:'Restaurante',cafe:'Café',bar:'Bar',pub:'Pub',fast_food:'Lanchonete',ice_cream:'Sorveteria',bakery:'Padaria',supermarket:'Supermercado',convenience:'Mercadinho',grocery:'Mercado',hotel:'Hotel',hostel:'Hostel',guest_house:'Pousada',apartment:'Apartamento de temporada',motel:'Motel',camp_site:'Camping',museum:'Museu',gallery:'Galeria de arte',art_gallery:'Galeria de arte',artwork:'Obra de arte',attraction:'Atração turística',viewpoint:'Mirante',monument:'Monumento',memorial:'Memorial',castle:'Castelo',ruins:'Ruínas',archaeological_site:'Sítio arqueológico',place_of_worship:'Igreja ou templo',church:'Igreja',theatre:'Teatro',cinema:'Cinema',library:'Biblioteca',park:'Parque',garden:'Jardim',playground:'Parquinho',pharmacy:'Farmácia',hospital:'Hospital',clinic:'Clínica',doctors:'Consultório médico',dentist:'Dentista',bank:'Banco',atm:'Caixa eletrônico',post_office:'Correio',police:'Polícia',townhall:'Prefeitura',school:'Escola',college:'Faculdade',university:'Universidade',kindergarten:'Creche',station:'Estação',railway:'Estação',halt:'Estação de trem',subway:'Metrô',subway_entrance:'Entrada do metrô',tram_stop:'Parada de bonde',bus_stop:'Ponto de ônibus',bus_station:'Rodoviária',bus:'Ponto de ônibus',ferry_terminal:'Terminal de balsa',aerodrome:'Aeroporto',parking:'Estacionamento',fuel:'Posto de combustível',bicycle_rental:'Aluguel de bicicleta',car_rental:'Aluguel de carro',clothes:'Loja de roupas',shoes:'Loja de sapatos',jewelry:'Joalheria',gift:'Loja de presentes',books:'Livraria',mall:'Shopping',department_store:'Loja de departamento',hairdresser:'Cabeleireiro',beauty:'Salão de beleza',butcher:'Açougue',greengrocer:'Hortifrúti',alcohol:'Loja de bebidas',wine:'Loja de vinhos',alcohol_shop:'Loja de bebidas',florist:'Floricultura',optician:'Ótica',laundry:'Lavanderia',toilets:'Banheiro público',drinking_water:'Água potável',fountain:'Fonte',information:'Informação turística',tourism_information:'Informação turística',swimming_pool:'Piscina',sports_centre:'Centro esportivo',stadium:'Estádio',beach:'Praia',shop:'Loja',cemetery:'Cemitério',nightclub:'Balada',marketplace:'Mercado de rua',embassy:'Embaixada',courthouse:'Fórum',community_centre:'Centro comunitário',picnic_site:'Área de piquenique',zoo:'Zoológico',aquarium:'Aquário',theme_park:'Parque de diversões',spa:'Spa',furniture:'Loja de móveis',electronics:'Loja de eletrônicos',mobile_phone:'Loja de celular',bicycle:'Loja de bicicleta',chemist:'Drogaria',perfumery:'Perfumaria',tobacco:'Tabacaria',newsagent:'Banca de jornal',office:'Escritório',pastry:'Confeitaria',confectionery:'Doceria',deli:'Delicatéssen'};
+const tipoDe=t=>t&&t!=='yes'?TIPOS[t]||(/^[a-z_]+$/.test(t)?'':t):'';
+const HD={Mo:'seg',Tu:'ter',We:'qua',Th:'qui',Fr:'sex',Sa:'sáb',Su:'dom',PH:'feriado'};
+const horas=h=>h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g,m=>HD[m]).replace(/\boff\b|\bclosed\b/g,'fechado').replace('24/7','aberto 24 horas').split(/;\s*/).map(esc).join('<br>');
+const pj=(u,ms=9000)=>{const a=new AbortController();setTimeout(()=>a.abort(),ms);return fetch(u,{signal:a.signal}).then(r=>r.ok?r.json():null).catch(()=>null)};
+const url=u=>/^https?:\/\//.test(u)?u:'https://'+u;
+// foto da Wikipédia: só entra se for colorida
+const colorida=u=>new Promise(ok=>{const m=new Image();m.crossOrigin='anonymous';m.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');x.drawImage(m,0,0,32,32);const d=x.getImageData(0,0,32,32).data;let n=0;for(let i=0;i<d.length;i+=4)if(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])>28)n++;ok(n>30)}catch{ok(true)}};m.onerror=()=>ok(false);m.src=u});
+async function resumo(t,lg='pt'){const s=await pj(`https://${lg}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);if(!s||s.type!=='standard')return null;const o={t:s.extract,u:s.content_urls?.desktop?.page};
+  const im=s.thumbnail?.source;if(im&&!/\.svg|locator|map|stemma|coat|bandiera|flag/i.test(decodeURIComponent(im))&&await colorida(im)){o.f=(s.originalimage?.width||0)>700?im.replace(/\/\d+px-/,'/500px-'):im;o.a=im}return o}
+const fotoW=(o,n)=>o?.f?`<figure class="foto1"><img src="${esc(o.f)}" alt="${esc(n)}" onerror="this.onerror=null;this.src='${esc(o.a)}'"><figcaption>Foto: <a href="${esc(o.u)}" target="_blank" rel="noopener">Wikipédia</a></figcaption></figure>`:'';
+let vez=0;
+async function lugar(o){
+  const v=++vez,volta=cidade?`<button class="volt" data-c="${esc(cidade)}">← ${esc(curto(by[cidade]))}</button>`:'<button class="volt" data-v="1">← Todas as cidades</button>';
+  if(aba!=='cidades'){aba='cidades';aperta();modo();via.clearLayers()}
+  alvo.clearLayers();L.marker([o.lat,o.lon],{icon:L.divIcon({className:'alvo',iconSize:[34,34],iconAnchor:[17,34],html:'<i></i>'}),zIndexOffset:2000,interactive:false}).addTo(alvo);abrePainel();
+  const pinta=(x={})=>{const e=x.e||{},ad=x.address||{},n=o.n||x.name||[ad.road,ad.house_number].filter(Boolean).join(', ')||'Este lugar',tp=o.tipoPt||tipoDe(o.tipo)||tipoDe(x.type)||(o.rua?'Endereço':'');
+    const en=[[ad.road,ad.house_number].filter(Boolean).join(', '),ad.suburb||ad.quarter,ad.city||ad.town||ad.village||ad.municipality,ad.postcode].filter(Boolean),tel=e.phone||e['contact:phone'],site=e.website||e['contact:website'],ds=[];
+    if(en.length)ds.push(['Endereço',esc(en.join(', '))]);if(e.opening_hours)ds.push(['Horário',horas(e.opening_hours)]);if(tel)ds.push(['Telefone',`<a href="tel:${esc(tel.replace(/[^+\d]/g,''))}">${esc(tel)}</a>`]);if(site)ds.push(['Site',`<a href="${esc(url(site))}" target="_blank" rel="noopener">${esc(url(site).replace(/^https?:\/\/(www\.)?/,'').split(/[/?]/)[0])}</a>`]);
+    if(e.stars)ds.push(['Estrelas',esc(e.stars)]);if(e.cuisine)ds.push(['Cozinha',esc(e.cuisine.replace(/_/g,' ').replace(/;/g,', '))]);if(e.wheelchair)ds.push(['Cadeira de rodas',{yes:'Acessível',no:'Não acessível',limited:'Acesso parcial'}[e.wheelchair]||esc(e.wheelchair)]);if(e.fee)ds.push(['Entrada',e.fee==='no'?'Gratuita':e.fee==='yes'?'Paga':esc(e.fee)]);
+    const q=n==='Este lugar'?o.lat.toFixed(6)+','+o.lon.toFixed(6):n+' '+(en.length?en.join(' '):o.lat.toFixed(5)+','+o.lon.toFixed(5));
+    mostra(`${volta}<h1>${esc(n)}</h1>${tp?`<p class="rg">${esc(tp)}</p>`:''}${fotoW(x.w,n)}${x.w?.t?`<p class="txt res0">${esc(x.w.t)}</p>`:x.d?`<p class="txt res0">${esc(x.d[0].toUpperCase()+x.d.slice(1))}.</p>`:''}
+    ${ds.length?`<dl class="fi">${ds.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:x.fim?'<p class="txt" style="margin-top:14px">O mapa aberto não tem mais detalhes deste lugar.</p>':'<p class="txt" style="margin-top:14px">Buscando os detalhes…</p>'}
+    <a class="bt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">Ver no Google Maps</a>${x.w?.u?`<a class="bt v" href="${esc(x.w.u)}" target="_blank" rel="noopener">Ler na Wikipédia</a>`:''}`)};
+  pinta();let x={};
+  if(o.osm)x=(await pj(`https://nominatim.openstreetmap.org/lookup?osm_ids=${o.osm}&format=jsonv2&extratags=1&accept-language=pt,it`))?.[0]||{};
+  if(!x.address&&!o.q)x=await pj(`https://nominatim.openstreetmap.org/reverse?lat=${o.lat}&lon=${o.lon}&format=jsonv2&extratags=1&zoom=18&accept-language=pt,it`)||{};
+  if(o.rua&&!x.name)x.extratags=null;if(o.n&&!o.osm)x={address:x.address};
+  x.e=x.extratags||{};const wd=o.q||x.e.wikidata;if(v!==vez)return;pinta({...x,fim:!wd});
+  if(wd){const j=(await pj(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${encodeURIComponent(wd)}&props=sitelinks|descriptions|claims&sitefilter=ptwiki|itwiki&languages=pt&format=json&origin=*`))?.entities?.[wd];
+    if(j){x.d=j.descriptions?.pt?.value;const s=j.sitelinks||{};if(s.ptwiki)x.w=await resumo(s.ptwiki.title);
+      const im=j.claims?.P18?.[0]?.mainsnak?.datavalue?.value;if(!x.w?.f&&im){const u='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(im)+'?width=500';if(await colorida(u))x.w={...x.w,f:u,a:u,u:x.w?.u||'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(im)}}
+      if(!x.e.website&&j.claims?.P856)x.e.website=j.claims.P856[0].mainsnak.datavalue?.value}
+    if(v===vez)pinta({...x,fim:true})}
 }
 
 /* distância por estrada: malha principal, com o trecho até ela estimado */
@@ -197,25 +322,144 @@ function risca(trs,ajusta){
 }
 const gdir=(a,b)=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(a)+'&destination='+encodeURIComponent(b);
 
-/* telas */
-const mostra=(h,topo=true)=>{P.innerHTML=h;if(topo)P.scrollTop=0};
-const aperta=()=>{for(const k of['cidades','rota','dist'])$('#t-'+k).setAttribute('aria-pressed',k===aba)};
-const opc=s=>D.cidades.map(c=>`<option value="${c.id}"${c.id===s?' selected':''}>${esc(c.n)}</option>`).join('');
-const linha=(c,x='')=>`<li><button data-c="${c.id}"><b>${esc(c.n)}</b><small>${esc(x||c.r)}</small></button></li>`;
-function fecha(){cidade=null;atual=null;folhaDe=null;perto_.clearLayers();pontos.clearLayers();mp=[];0}
-
-function vCidades(){
-  mostra(`<h1>Itália de trem</h1><p class="txt">Clique em uma cidade no mapa ou procure aqui.</p>
-  <label for="busca">Procurar cidade ou ponto turístico</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Coliseu, praia, Verona">
-  <div id="achou"></div>`);
-  const lista=()=>{const v=$('#busca').value,q=sem(v.trim());
-    if(!q){$('#achou').innerHTML=['Norte','Centro','Sul','Sicília','Sardenha'].map(g=>`<h2>${g}</h2><ul class="lista">${D.cidades.filter(c=>c.g===g).map(c=>linha(c)).join('')}</ul>`).join('');return}
-    const cs=D.cidades.filter(c=>sem(c.n+' '+c.r).includes(q)),ps=D.cidades.flatMap(c=>c.p.map((p,i)=>[c,p,i]).filter(([,p])=>sem(p.n+' '+p.d+' '+p.q).includes(q)));
-    const ou=procura(v,14).filter(o=>o[0][0]==='@');$('#achou').innerHTML=(cs.length?`<h2>Cidades</h2><ul class="lista">${cs.map(c=>linha(c)).join('')}</ul>`:'')+(ps.length?`<h2>Pontos turísticos</h2><ul class="lista">${ps.map(([c,p,i])=>`<li><button data-c="${c.id}" data-i="${i}"><b>${esc(p.n)}</b><small>${esc(curto(c))}</small></button></li>`).join('')}</ul>`:'')+(ou.length?`<h2>Outras cidades da Itália</h2><ul class="lista">${ou.map(o=>`<li><button data-c="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button></li>`).join('')}</ul>`:'')||'<p class="txt" style="margin-top:18px">Nada com esse nome. Tente outra palavra.</p>'};
-  $('#busca').oninput=lista;lista();
+/* trens e ônibus: linhas reais, guardadas como sequência de cidades com os minutos entre elas */
+const TR={}, ATR={};let ATRp=null, ch={de:'',ate:''};
+const linhas={trens:{de:'',q:'',cat:-1},onibus:{de:'',q:'',cat:-1}};
+const KINDS={trens:{arq:'trens.json',um:'trem',cats:['Alta velocidade','Intercity','Regional']},onibus:{arq:'onibus.json',um:'ônibus',cats:['Longa distância','','Regional']}};
+const traz=k=>TR[k]??=pega(KINDS[k].arq).then(T=>{
+  T.k=k;T.ix=new Map();T.p=T.p.map(([o,c,l,n,s,dl,h0,h1,x])=>{const a=[],d=[];let t=0;for(let i=0;i<s.length;i++){t+=dl[2*i];a.push(t);t+=dl[2*i+1];d.push(t)}return{o,c,l,n,s,q:s.map(i=>T.st[i][0]),a,d,h0,h1,x,T}});
+  for(const p of T.p)for(const c of new Set(p.q)){const v=T.ix.get(c);v?v.push(p):T.ix.set(c,[p])}
+  T.gm=new Map();for(const f of T.g||[]){const g=[];let a=0,o=0;for(let i=3;i<f.length;i+=2){a+=f[i];o+=f[i+1];g.push([o/1000,a/1000])}T.gm.set(f[0]+'-'+f[1],[g,f[2]])}
+  const tem=new Set(T.ix.keys());if(k==='trens')temT=tem;else temB=tem;dado('cidades',pontosCidades());return T}).catch(e=>{delete TR[k];throw e});
+const comsDe=id=>REG.cid[id]||(i=>i==null?[]:[LUG[i][7]<0?i:LUG[i][7]])(LI[id]);
+const nomeCom=i=>FEAT[i]?curto(by[FEAT[i]]):LUG[i][0], idCom=i=>FEAT[i]||lid(LUG[i]);
+const tempo=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'')};
+const vezes=n=>n<0?'Frequência: confira no site da empresa':n>=1.5?`Cerca de ${nf(Math.round(n))} por dia`:n>=.9?'1 por dia':`${Math.max(1,Math.round(n*7))} por semana`;
+const geo=(T,a,b)=>{const g=T.gm.get(Math.min(a,b)+'-'+Math.max(a,b));if(g)return a<b?g[0]:[...g[0]].reverse();const p=i=>FEAT[i]&&REG.cid[FEAT[i]][0]===i&&FEAT[i]!=='cinqueterre'?[by[FEAT[i]].lon,by[FEAT[i]].lat]:[LUG[i][3],LUG[i][2]];return[p(a),p(b)]};
+const lin=(g,c)=>({type:'Feature',properties:{c},geometry:{type:'LineString',coordinates:g}});
+const carregando=t=>mostra(`<h1>${t}</h1><p class="txt">Carregando os horários…</p>`);
+const falhou=t=>mostra(`<h1>${t}</h1><p class="txt">Os horários não carregaram. Confira a internet e toque na aba de novo.</p>`);
+// distância da parada até o centro da cidade, em km
+const centroC=i=>FEAT[i]&&REG.cid[FEAT[i]][0]===i&&FEAT[i]!=='cinqueterre'?by[FEAT[i]]:{lat:LUG[i][2],lon:LUG[i][3]};
+const longe=(T,s)=>(T.lg??=[])[s]??=reta(centroC(T.st[s][0]),{lat:T.st[s][2],lon:T.st[s][3]});
+const kmc=v=>nf(Math.round(v))+' km';
+// de uma cidade para todas as outras, sem trocar
+function destinos(T,A,cat){const o=new Map(),es=new Map(),S=new Set(A);for(const p of new Set(A.flatMap(a=>T.ix.get(a)||[]))){if(cat>=0&&p.c!==cat)continue;let b=-1;p.q.forEach((c,j)=>{if(S.has(c)){b=j;return}if(b<0)return;const k=p.q[j-1]+'-'+c,m=es.get(k);if(m===undefined||p.c<m)es.set(k,p.c);
+    const t=p.a[j]-p.d[b],l=longe(T,p.s[j]),f=l>4?1:0,x=o.get(c);if(!x)o.set(c,{c,t,l,f,cat:p.c});else{if(f<x.f||(f===x.f&&t<x.t))Object.assign(x,{t,l,f});x.cat=Math.min(x.cat,p.c)}})}return[[...o.values()],es]}
+function sugere(inp,cx,f){const e=$(inp),s=$(cx),v=()=>{const l=procura(e.value);s.hidden=!l.length;s.innerHTML=l.map(o=>`<button data-es="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button>`).join('')};
+  e.oninput=v;e.onfocus=()=>e.select();e.onkeydown=k=>{if(k.key==='Enter'){k.preventDefault();s.querySelector('button')?.click()}if(k.key==='Escape')s.hidden=true};s.onclick=k=>{const b=k.target.closest('button');if(b){k.stopPropagation();f(b.dataset.es)}}}
+async function vLinhas(k){
+  const K=KINDS[k],s=linhas[k],tit=k==='trens'?'Trens':'Ônibus';let T;if(!s.pronto)carregando(tit);
+  try{T=await traz(k)}catch{if(aba===k)falhou(tit);return}if(aba!==k)return;s.pronto=1;modo();
+  if(!T.rede){const f=[];if(k==='trens')for(const [g,c] of T.gm.values())f.push(lin(g,c));else{const v=new Set();for(const p of T.p)if(p.c===0||p.x!=null)for(let i=1;i<p.q.length;i++){const q=Math.min(p.q[i],p.q[i-1])+'-'+Math.max(p.q[i],p.q[i-1]);if(!v.has(q)){v.add(q);f.push(lin(geo(T,p.q[i-1],p.q[i]),p.c))}}}
+    if(k==='trens')for(const p of T.p)if(p.x!=null||p.o>0)for(let i=1;i<p.q.length;i++){const q=Math.min(p.q[i],p.q[i-1])+'-'+Math.max(p.q[i],p.q[i-1]);if(!T.gm.has(q)&&p.c===2){T.gm.set(q,[geo(T,Math.min(p.q[i],p.q[i-1]),Math.max(p.q[i],p.q[i-1])),2]);f.push(lin(T.gm.get(q)[0],2))}}
+    T.rede={type:'FeatureCollection',features:f}}dado('rede',T.rede);
+  const chips=`<div class="chips" role="group" aria-label="Tipo de ${K.um}">${[[-1,'Todos'],...K.cats.map((n,i)=>[i,n])].filter(x=>x[1]).map(([i,n])=>`<button data-cat="${i}" aria-pressed="${s.cat===i}">${i<0?'':`<i style="--k:${CORES[i]}"></i>`}${n}</button>`).join('')}</div>`;
+  const campo=`<label for="orig">Cidade de saída</label><div class="campo"><input id="orig" type="search" autocomplete="off" placeholder="Escreva ou clique no mapa" value="${s.de?esc(curto(acha(s.de))):''}"><div class="sug" id="sorig" hidden></div></div>`;
+  const nota=`<p class="txt" style="font-size:14px;margin-top:18px">${k==='trens'?'Horários da semana de 11 de janeiro de 2027. Podem mudar na data da viagem.':'Horários de dezembro de 2026 e janeiro de 2027. No verão há mais linhas.'}</p>`;
+  const liga=()=>{sugere('#orig','#sorig',id=>{s.de=id;s.q='';vLinhas(k)});P.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{s.cat=+b.dataset.cat;vLinhas(k)})};
+  if(!s.de){const f=T.rede.features.filter(x=>s.cat<0||x.properties.c===s.cat);dado('rede',{type:'FeatureCollection',features:f});
+    mostra(`<h1>${tit}</h1><p class="txt">${nf(T.ix.size)} ${k==='trens'?'cidades com estação de trem':'cidades com linha de ônibus conhecida'}. Escolha uma para ver aonde dá para ir sem trocar de ${K.um}.</p>${campo}${chips}
+    <h2>Comece por aqui</h2><ul class="lista">${['roma','milao','florenca','napoles','veneza','bolonha','bari','palermo'].map(id=>`<li><button data-lin="${k}" data-de="${id}"><b>${esc(by[id].n)}</b><small>${nf(destinos(T,comsDe(id),s.cat)[0].length)} destinos</small></button></li>`).join('')}</ul>
+    ${k==='onibus'?`<h2>O que não está aqui</h2><p class="txt">O mapa mostra a rede de longa distância; as linhas regionais aparecem ao escolher a cidade. Nem toda empresa divulga horários abertos: faltam linhas locais, principalmente na Campânia, Úmbria, Sicília, Molise e Abruzos.</p>`:''}${nota}`);liga();return}
+  const c=acha(s.de),A=comsDe(s.de),[ds,es]=destinos(T,A,s.cat),tem=A.some(a=>T.ix.has(a));
+  dado('rede',T.rede);const cc=geo(T,A[0],A[0])[0]||[c.lon,c.lat];
+  dado('lig',{type:'FeatureCollection',features:[...es].map(([q,m])=>{const [a,b]=q.split('-').map(Number);return lin(geo(T,a,b),m)})});
+  dado('ligp',{type:'FeatureCollection',features:[{type:'Feature',properties:{k:s.de,n:curto(c),o:1,c:9,s:-9999},geometry:{type:'Point',coordinates:[c.lon,c.lat]}},...ds.map(d=>({type:'Feature',properties:{k:idCom(d.c),n:nomeCom(d.c),o:0,c:d.cat,s:FEAT[d.c]?0:9-Math.log10(LUG[d.c][4]+1)},geometry:{type:'Point',coordinates:geo(T,d.c,d.c)[0]}}))]});
+  const b=L.latLngBounds([[c.lat,c.lon]]);ds.forEach(d=>{const p=geo(T,d.c,d.c)[0];b.extend([p[1],p[0]])});enquadra(b,{padding:[50,50],maxZoom:11});
+  mostra(`<button class="volt" data-lin="${k}" data-de="">← ${k==='trens'?'Todos os trens':'Todos os ônibus'}</button><h1>${k==='trens'?'De trem':'De ônibus'}, saindo de ${esc(curto(c))}</h1>${campo}${chips}
+  ${ds.length?`<p class="txt" style="margin-top:14px">${nf(ds.length)} ${ds.length>1?'destinos diretos':'destino direto'}. Clique em um para ver estações, empresas e preço.</p><label for="fil">Filtrar destino</label><input id="fil" type="search" autocomplete="off" value="${esc(s.q)}"><div id="dest"></div>`:`<p class="go">${tem?'Nenhuma linha desse tipo sai daqui. Tente “Todos”.':k==='trens'?`${esc(curto(c))} não tem estação de trem com horário conhecido. Ela continua no mapa, e a aba Como chegar mostra outro caminho.`:`Não encontrei linha de ônibus com horário aberto em ${esc(curto(c))}. Pode haver ônibus local que a empresa não divulga.`}</p><button class="bt" data-ir="${esc(s.de)}">Ver como chegar</button>`}${nota}`);liga();
+  if(ds.length){const pinta=()=>{const q=sem(s.q),l=ds.filter(d=>sem(nomeCom(d.c)).includes(q)).sort((a,b)=>a.t-b.t),f=l.filter(d=>FEAT[d.c]&&!l.some(e=>e!==d&&FEAT[e.c]===FEAT[d.c]&&e.t<d.t)),o=l.filter(d=>!FEAT[d.c]),li=d=>`<li><button data-dde="${esc(s.de)}" data-dest="${esc(idCom(d.c))}"><b>${esc(nomeCom(d.c))}</b><small>${tempo(d.t)}${d.f?`, para a ${kmc(d.l)} do centro`:''}</small></button></li>`;
+      $('#dest').innerHTML=(f.length?`<h2>Cidades com fotos</h2><ul class="lista">${f.map(li).join('')}</ul>`:'')+(o.length?`<h2>Outras cidades</h2><ul class="lista">${o.slice(0,s.max||30).map(li).join('')}</ul>${o.length>(s.max||30)?'<button class="bt v" id="maisd">Mostrar todas</button>':''}`:'')||'<p class="txt" style="margin-top:14px">Nenhum destino direto com esse nome.</p>';const m=$('#maisd');if(m)m.onclick=()=>{s.max=9999;pinta();s.max=0}};
+    $('#fil').oninput=e=>{s.q=e.target.value;pinta()};pinta()}
+}
+function irPara(a,b){ch={de:a,ate:b};vai('chegar')}
+// opções diretas entre duas cidades, por empresa e tipo; vale a dupla de estações mais usada
+function diretos(T,A,B){const o=new Map(),S=new Set(A),Z=new Set(B);for(const p of new Set(A.flatMap(a=>T.ix.get(a)||[]))){let b=-1,m=null;p.q.forEach((c,j)=>{if(S.has(c))b=j;else if(b>=0&&Z.has(c)){const t=p.a[j]-p.d[b],f=Math.max(longe(T,p.s[b]),longe(T,p.s[j]))>4?1:0;if(!m||f<m.f||(f===m.f&&t<m.t))m={t,b,j,f}}});if(!m)continue;
+    const k=(T.k==='trens'?p.o+'|'+p.l:p.o),x=o.get(k)||{n:0,ls:new Set(),h0:9999,h1:0,mx:0,d:new Map()};o.set(k,x);x.n+=p.n;x.ls.add(p.l);x.h0=Math.min(x.h0,p.h0);x.h1=Math.max(x.h1,p.h1);x.mx=Math.max(x.mx,m.t);
+    const kd=p.s[m.b]+'>'+p.s[m.j],y=x.d.get(kd);if(!y)x.d.set(kd,{...m,p,v:Math.max(p.n,0)});else{y.v+=Math.max(p.n,0);if(m.t<y.t)Object.assign(y,m,{p})}}
+  return[...o.values()].map(x=>{const l=[...x.d.values()].sort((a,b)=>a.f-b.f||b.v-a.v),y=l[0];return{...x,...y,n:x.n,outras:[...new Set(l.slice(1).filter(z=>z.v>=.9).flatMap(z=>[estacao(z.p,z.b),estacao(z.p,z.j)]))].filter(e=>e!==estacao(y.p,y.b)&&e!==estacao(y.p,y.j))}}).sort((a,b)=>a.f-b.f||a.t-b.t)}
+// caminho com trocas: a escolha pesa a espera de linhas com poucos horários; o tempo mostrado conta 25 minutos por troca
+const espera=p=>25+Math.min(240,480/(p.n<0?8:Math.max(p.n,.5)));
+function comTroca(Ts,A,B){let ant=new Map(A.map(a=>[a,[{t:0,v:0}]])),melhor=new Map(),res=[];const Z=new Set(B),X=new Set(A);
+  const pos=(T,s)=>({lat:T.st[s][2],lon:T.st[s][3]});
+  for(let r=1;r<=4;r++){const cur=new Map(),vis=new Set();for(const c0 of ant.keys())for(const T of Ts)for(const p of T.ix.get(c0)||[]){if(vis.has(p)||(p.n>=0&&p.n<.7))continue;vis.add(p);let bt=1/0,bi=-1,bl=null;
+      for(let j=0;j<p.q.length;j++){const c=p.q[j],s=p.s[j];
+        if(bi>=0&&!X.has(c)&&!(Z.has(c)&&longe(T,s)>4)){const t=bt+p.a[j]-p.d[bi],kc=(T.k==='trens'?'t':'b')+s,m=melhor.get(kc);if(m===undefined||t<m-.5){melhor.set(kc,t);const l={t,v:bl.v+p.a[j]-p.d[bi]+(bl.p?25:0),p,b:bi,j,pr:bl},v=cur.get(c);if(v)v.push(l);else cur.set(c,[l])}}
+        if(!Z.has(c))for(const a of ant.get(c)||[]){let w=0;if(a.p){const d=reta(pos(a.p.T,a.p.s[a.j]),pos(T,s));if(d>1.5||a.p===p)continue;w=espera(p)+d*12}else if(longe(T,s)>4)continue;const t=a.t+w;if(bi<0||t<bt+p.d[j]-p.d[bi]){bt=t;bi=j;bl=a}}}}
+    for(const [c,v] of cur)if(v.length>6)cur.set(c,v.sort((a,b)=>a.t-b.t).slice(0,6));
+    const f=B.flatMap(b=>cur.get(b)||[]).sort((a,b)=>a.t-b.t)[0];if(f)res.push(f);ant=cur;if(!cur.size)break}
+  if(!res.length)return null;const mn=Math.min(...res.map(x=>x.t)),l=res.find(x=>x.t<=mn*1.15+15),ps=[];for(let x=l;x.p;x=x.pr)ps.unshift(x);return{t:l.v,peso:l.t,ps}}
+const estacao=(p,i)=>p.T.st[p.s[i]][1];
+// faixas publicadas em guias, válidas para trem de alta velocidade (0) ou regional (2)
+const UI='https://untolditaly.com/how-to-travel-by-train-in-italy/', IF='https://italyfare.com/en/guides/how-to-travel-italy-by-train-on-a-budget-2026';
+const FAIXA={'florenca|roma':[0,'€ 19 a € 55',UI],'roma|veneza':[0,'€ 30 a € 100',UI],'milao|roma':[0,'€ 30 a € 100',UI],'florenca|veneza':[0,'€ 20 a € 70',UI],'milao|veneza':[0,'€ 15 a € 60',UI],'napoles|roma':[0,'€ 20 a € 55',UI],'florenca|pisa':[2,'€ 8 a € 12',IF],'florenca|siena':[2,'€ 8 a € 12',IF]};
+const fonteP=(v,u)=>`<small>Preço: ${esc(v)}. <a href="${esc(u)}" target="_blank" rel="noopener">Fonte</a></small>`;
+const preco=(p,x)=>{const e=p.x!=null?p.T.x[p.x]:null,u=p.T.url[p.o],n=p.T.op[p.o].replace(' (ônibus)','').replace(' (Circumvesuviana)',''),g=x&&p.T.k==='trens'?FAIXA[[FEAT[p.q[x.b]],FEAT[p.q[x.j]]].sort().join('|')]:null;
+  return(e?fonteP(e[0],e[1]):g&&g[0]===p.c?fonteP('em geral '+g[1],g[2]):p.c===2?'<small>Preço: tarifa regional, igual em qualquer dia.</small>':'<small>Preço: muda conforme o dia e a antecedência.</small>')+(u?`<p><a href="${esc(url(u.trim()))}" target="_blank" rel="noopener">Ver ${e?'horários':'preço'} no site: ${esc(n)}</a></p>`:'')};
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+'h'+String(m%60).padStart(2,'0');
+const opcao=x=>{const p=x.p,op=p.T.op[p.o],t=p.T.k==='trens'&&p.l&&p.l!==op?`${op}, ${p.l}`:op,ls=[...x.ls].filter(Boolean);return`<div class="via"><h3>${esc(t)}<span>${tempo(x.t)}</span></h3><p>${esc(estacao(p,x.b))} → ${esc(estacao(p,x.j))}</p><small>${vezes(x.n)}${x.n>=1.5&&x.h1>x.h0?`, com saídas de ${hm(x.h0)} a ${hm(x.h1)}`:''}.${p.T.k==='onibus'&&ls.length?` Linha${ls.length>1?'s':''} ${esc(ls.slice(0,5).join(', '))}${ls.length>5?' e outras':''}.`:''}${p.n<0?' Tempo aproximado.':x.mx>x.t*1.25?` Os mais lentos levam ${tempo(x.mx)}.`:''}</small>${x.outras.length?`<small>Alguns usam ${esc(x.outras.slice(0,3).join(', '))}.</small>`:''}${[[x.b,'saída'],[x.j,'chegada']].map(([i,n])=>longe(p.T,p.s[i])>5?`<small><b>A parada de ${n} fica a ${kmc(longe(p.T,p.s[i]))} do centro.</b></small>`:'').join('')}${preco(p,x)}</div>`};
+// junta os trechos; onde duas estações da mesma cidade diferem, corta a sobra no ponto mais próximo
+const riscaP=(T,p,b,j)=>{let g=[];for(let i=b+1;i<=j;i++){const n=geo(T,p.q[i-1],p.q[i]);if(!g.length){g=[...n];continue}
+  let m=[1/0,g.length-1,0];const k=Math.max(0,g.length-12);for(let x=g.length-1;x>=k;x--)for(let y=0;y<Math.min(12,n.length);y++){const d=Math.hypot((g[x][0]-n[y][0])*.75,g[x][1]-n[y][1])+(g.length-1-x+y)*.0008;if(d<m[0])m=[d,x,y]}
+  g=[...g.slice(0,m[1]+1),...n.slice(m[2])]}return{ls:[g.map(([o,a])=>[a,o])]}};
+async function vChegar(){
+  const n=id=>id?esc(curto(acha(id))):'';via.clearLayers();
+  mostra(`<h1>Como chegar</h1><p class="txt">Escolha as duas cidades aqui ou clicando no mapa.</p>
+  <label for="cde">Saindo de</label><div class="campo"><input id="cde" type="search" autocomplete="off" placeholder="Qualquer cidade da Itália" value="${n(ch.de)}"><div class="sug" id="scde" hidden></div></div>
+  <label for="cat">Indo para</label><div class="campo"><input id="cat" type="search" autocomplete="off" placeholder="Qualquer cidade da Itália" value="${n(ch.ate)}"><div class="sug" id="scat" hidden></div></div>
+  <button class="bt v" id="chi">Inverter</button><div id="res"></div>`);
+  sugere('#cde','#scde',id=>{ch.de=id;vChegar()});sugere('#cat','#scat',id=>{ch.ate=id;vChegar()});$('#chi').onclick=()=>{ch={de:ch.ate,ate:ch.de};vChegar()};
+  if(!ch.de||!ch.ate){if(ch.de)$('#cat').focus({preventScroll:true});return}
+  if(ch.de===ch.ate){$('#res').innerHTML='<p class="txt" style="margin-top:16px">Escolha duas cidades diferentes.</p>';return}
+  const cha=ch.de+'>'+ch.ate;$('#res').innerHTML='<p class="txt" style="margin-top:16px">Procurando trens e ônibus…</p>';let T,O;
+  try{[T,O]=await Promise.all([traz('trens'),traz('onibus')])}catch{if($('#res'))$('#res').innerHTML='<p class="txt" style="margin-top:16px">Os horários não carregaram. Confira a internet e tente de novo.</p>';return}
+  if(aba!=='chegar'||cha!==ch.de+'>'+ch.ate||!$('#res'))return;
+  const a=acha(ch.de),b=acha(ch.ate),A=comsDe(ch.de),B=comsDe(ch.ate),dt=diretos(T,A,B),db=diretos(O,A,B),mesma=A.some(x=>B.includes(x)),est=(T,c,s,nn)=>c.some(x=>T.ix.has(x))?'':`<p class="txt">${esc(curto(s))} não tem ${nn}.</p>`;
+  const vt=dt.length?null:comTroca([T],A,B),melhorDireto=Math.min(...[...dt,...db].map(x=>x.t)),mx=mesma?null:comTroca([T,O],A,B);
+  const pernas=(v)=>v.ps.map((x,i)=>`${i?`<p class="troca">Troque em ${esc(nomeCom(x.p.q[x.b]))}</p>`:''}<div class="perna" style="--k:${x.p.T.k==='trens'?CORES[0]:CORES[2]}"><b>${x.p.T.k==='trens'?'Trem':'Ônibus'} ${esc(x.p.T.op[x.p.o].replace(' (ônibus)',''))}${x.p.l&&x.p.T.k==='trens'&&x.p.l!==x.p.T.op[x.p.o]?', '+esc(x.p.l):x.p.l&&x.p.T.k!=='trens'?', linha '+esc(x.p.l):''}</b><br>${esc(estacao(x.p,x.b))} → ${esc(estacao(x.p,x.j))}<br><span class="txt">${tempo(x.p.a[x.j]-x.p.d[x.b])}. ${vezes(x.p.n)}</span></div>`).join('');
+  const troca=(v,t)=>`<div class="via"><h3>${t}<span>${tempo(v.t)}</span></h3><small>Inclui 25 minutos por troca. A espera pode ser maior onde há poucos horários.</small>${pernas(v)}</div>`;
+  const usaTudo=mx&&mx.ps.length>1&&mx.ps.some(x=>x.p.T.k==='onibus')&&(!(dt.length||db.length)||mx.peso<melhorDireto*.75)&&!(vt&&vt.peso<=mx.peso*1.1),nada=!dt.length&&!db.length&&!vt&&!mx;
+  $('#res').innerHTML=mesma?'<p class="go">As duas ficam no mesmo município. Use ônibus local, táxi ou caminhe.</p>':`
+  ${nada?`<p class="go">Não encontrei trem nem ônibus entre as duas. ${(terra(a.lat,a.lon)===1)!==(terra(b.lat,b.lon)===1)?'A Sardenha é uma ilha: vá de avião ou de balsa.':'Veja outras opções no Google Maps.'}</p>`:''}
+  <h2>De trem</h2>${est(T,A,a,'estação de trem com horário conhecido')}${est(T,B,b,'estação de trem com horário conhecido')}${dt.map(opcao).join('')||(vt?troca(vt,`Com ${vt.ps.length-1} ${vt.ps.length>2?'trocas':'troca'}`):'<p class="txt">Sem ligação só de trem.</p>')}
+  <h2>De ônibus</h2>${db.slice(0,8).map(opcao).join('')||'<p class="txt">Não encontrei ônibus direto. Algumas empresas locais não divulgam horários abertos.</p>'}
+  ${usaTudo?`<h2>Trem e ônibus juntos</h2>${troca(mx,'Combinando os dois')}`:''}
+  <a class="bt" target="_blank" rel="noopener" href="${esc(gdir(a.b+(a.pv?' '+a.pv:'')+', Italy',b.b+(b.pv?' '+b.pv:'')+', Italy'))}&travelmode=transit">Conferir no Google Maps</a>
+  <p class="txt" style="font-size:14px;margin-top:14px">Horários de dezembro de 2026 e janeiro de 2027. Confirme no site da empresa antes de comprar.</p>`;
+  const m=dt[0]&&(!db[0]||dt[0].t<=db[0].t*1.3)?dt[0]:db[0]||dt[0],r=m?[riscaP(m.p.T,m.p,m.b,m.j)]:(vt||mx)?(vt||mx).ps.map(x=>riscaP(x.p.T,x.p,x.b,x.j)):[{reta:true,ls:[[[a.lat,a.lon],[b.lat,b.lon]]]}];risca(r,true);
+  for(const c of[a,b])L.marker([c.lat,c.lon],{icon:icone('p',curto(c),c===a?'A':'B'),title:c.n,interactive:false}).addTo(via);
 }
 
-const parte=r=>r==='Sicília'?'Sul, na ilha da Sicília':r==='Sardenha'?'Ilha da Sardenha, que entra no grupo do sul':/Toscana|Úmbria|Lácio|Marcas/.test(r)?'Centro':/Campânia|Basilicata|Puglia|Calábria/.test(r)?'Sul':'Norte';
+/* telas */
+const ABAS=['cidades','chegar','trens','onibus','rota','dist'];
+const mostra=(h,topo=true)=>{P.innerHTML=h;if(topo)P.scrollTop=0};
+const aperta=()=>{for(const k of ABAS)$('#t-'+k).setAttribute('aria-pressed',k===aba)};
+const opc=s=>D.cidades.map(c=>`<option value="${c.id}"${c.id===s?' selected':''}>${esc(c.n)}</option>`).join('');
+const linha=(c,x='')=>`<li><button data-c="${c.id}"><b>${esc(c.n)}</b><small>${esc(x||c.r)}</small></button></li>`;
+function fecha(){cidade=null;atual=null;pontos.clearLayers();alvo.clearLayers();mp=[];vez++}
+
+const NORTE=['Vale de Aosta','Piemonte','Ligúria','Lombardia','Trentino-Alto Ádige','Vêneto','Friul-Veneza Júlia','Emília-Romanha'],CENTRO=['Toscana','Úmbria','Marcas','Lácio'];
+let quantas=40;
+function daRegiao(n){return regM[n]??=LUG.map((l,i)=>[i,l]).filter(([i,l])=>l[7]<0&&!FEAT[i]&&REG.prov[l[1]]?.[0]===n).sort((a,b)=>peso(b[1])-peso(a[1])).map(([,l])=>l)}
+const regM={};
+const linhaL=l=>`<li><button data-c="${esc(lid(l))}"><b>${esc(l[0])}</b><small>${esc((REG.prov[l[1]]||['',l[1]])[1])}</small></button></li>`;
+function vCidades(){
+  const nomesR=REG.geo.features.map(f=>f.properties.n).sort((a,b)=>a.localeCompare(b,'pt'));
+  mostra(`<h1>Mapa da Itália</h1><p class="txt">Clique em qualquer cidade, rua ou lugar do mapa. Aproxime para ver restaurantes, museus e estações.</p>
+  <label for="busca">Procurar cidade ou ponto turístico</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: Coliseu, praia, Verona">
+  <label for="reg">Região</label><select id="reg"><option value="">Todas as 20 regiões</option>${nomesR.map(n=>`<option${n===regiao?' selected':''}>${esc(n)}</option>`).join('')}</select>
+  <div id="achou"></div>`);
+  const lista=()=>{const v=$('#busca').value,q=sem(v.trim()),na=r=>!regiao||r===regiao;
+    if(!q&&!regiao){$('#achou').innerHTML=`<h2>Regiões</h2>${[['Norte',NORTE],['Centro',CENTRO],['Sul e ilhas',nomesR.filter(n=>!NORTE.includes(n)&&!CENTRO.includes(n))]].map(([g,l])=>`<p class="rg" style="margin-top:12px">${g}</p><ul class="lista reg">${l.map(n=>`<li><button data-r="${esc(n)}"><b>${esc(n)}</b></button></li>`).join('')}</ul>`).join('')}`+['Norte','Centro','Sul','Sicília','Sardenha'].map(g=>`<h2>Cidades com fotos: ${g}</h2><ul class="lista">${D.cidades.filter(c=>c.g===g).map(c=>linha(c)).join('')}</ul>`).join('');return}
+    const cs=D.cidades.filter(c=>na(c.r)&&sem(c.n+' '+c.b+(regiao?'':' '+c.r)).includes(q)),ps=q?D.cidades.filter(c=>na(c.r)).flatMap(c=>c.p.map((p,i)=>[c,p,i]).filter(([,p])=>sem(p.n+' '+p.d+' '+p.q).includes(q))):[];
+    const todas=regiao?daRegiao(regiao).filter(l=>sem(l[0]).includes(q)):[],ou=regiao?todas.slice(0,quantas).map(linhaL):procura(v,24).filter(o=>o[0][0]==='@').map(o=>`<li><button data-c="${esc(o[0])}"><b>${esc(o[1])}</b><small>${esc(o[2])}</small></button></li>`);
+    $('#achou').innerHTML=(cs.length?`<h2>Cidades com fotos</h2><ul class="lista">${cs.map(c=>linha(c)).join('')}</ul>`:'')+(ps.length?`<h2>Pontos turísticos</h2><ul class="lista">${ps.map(([c,p,i])=>`<li><button data-c="${c.id}" data-i="${i}"><b>${esc(p.n)}</b><small>${esc(curto(c))}</small></button></li>`).join('')}</ul>`:'')+(ou.length?`<h2>${regiao?'Mais cidades':'Outras cidades'}</h2>${regiao&&!q?`<p class="txt">${nf(todas.length)} cidades, das mais turísticas às menores.</p>`:''}<ul class="lista">${ou.join('')}</ul>${todas.length>quantas?'<button class="bt v" id="maisc">Mostrar mais</button>':''}`:'')||'<p class="txt" style="margin-top:18px">Nada com esse nome. Tente outra palavra.</p>';
+    const m=$('#maisc');if(m)m.onclick=()=>{quantas+=80;lista()}};
+  quantas=40;$('#busca').oninput=()=>{quantas=40;lista()};$('#reg').onchange=e=>escolheRegiao(e.target.value);lista();
+}
+
+const parte=r=>r==='Sicília'||r==='Sardenha'?'Sul, é uma ilha':NORTE.includes(r)?'Norte':CENTRO.includes(r)?'Centro':'Sul';
 const mor=n=>n>=1e6?(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+(n<2e6?' milhão de':' milhões de'):n>=1e4?nf(Math.round(n/1e3))+' mil':nf(n);
 const arq=([k,i])=>k.endsWith('/capa')?`img/f-${k.split('/')[0]}.jpg`:`img/foto/${k.replace('/','-')}-${i}.jpg`;
 // cidade: capa, duas fotos dela e uma de cada ponto turístico até fechar 6
@@ -232,20 +476,31 @@ let gk,gi;const grande=(k,i)=>{const f=fotosDe(k);gk=k;gi=(i+f.length)%f.length;
 let gx=null;$('#gimg').onpointerdown=e=>gx=e.clientX;$('#gimg').onpointerup=e=>{if(gx!==null&&Math.abs(e.clientX-gx)>40)grande(gk,gi+(e.clientX<gx?1:-1));gx=null};$('#gimg').onpointercancel=()=>gx=null;
 $('#gde').onkeydown=e=>{if(e.key==='ArrowRight')grande(gk,gi+1);if(e.key==='ArrowLeft')grande(gk,gi-1)};
 $('#gant').onclick=()=>grande(gk,gi-1);$('#gpro').onclick=()=>grande(gk,gi+1);$('#gfec').onclick=()=>$('#gde').close();$('#gde').onclick=e=>{if(e.target===$('#gde'))$('#gde').close()};
-const gmaps=(c,p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p?(p.q||p.n)+', '+c.b+', Italy':c.b+(c.x?' '+c.r:'')+', Italy');
+const gmaps=(c,p)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p?(p.q||p.n)+', '+c.b+', Italy':c.b+(c.x?' '+c.pv:'')+', Italy');
 const naRota=id=>rota.some(r=>r[0]===id);
 const poe=id=>{const a=rota.at(-1)?.[0];if(a===id)return;rota.push([id,!a?'':trem(a,id)?'trem':estrada(acha(a),acha(id))?'ônibus':'voo']);guarda();pinos()};
 const botaoRota=id=>`<button class="bt" id="mais">${naRota(id)?'Tirar da minha rota':'Adicionar à minha rota'}</button>`;
 const ligaRota=(id,dep)=>$('#mais').onclick=()=>{if(naRota(id)){rota=rota.filter(r=>r[0]!==id);guarda();pinos()}else poe(id);dep()};
 
 function abre(id,ponto){
-  const c=acha(id);if(!c)return;const nova=cidade!==id;cidade=id;aba='cidades';aperta();via.clearLayers();
-  if(nova){pontos.clearLayers();ruas.clearLayers();perto_.clearLayers();folhaDe=null;mp=[]}atual=null;
-  if(c.x){mostra(`<button class="volt" data-v="1">← Todas as cidades</button><h1>${esc(c.n)}</h1><p class="rg">${esc(c.r)}</p><p class="txt">Esta cidade não tem fotos nem pontos turísticos aqui, mas entra na rota e nas distâncias.</p>${botaoRota(id)}<a class="bt v" href="${esc(gmaps(c))}" target="_blank" rel="noopener">Abrir no Google Maps</a>
-    <h2>Mais perto daqui</h2><ul class="lista">${D.cidades.map(v=>[v,reta(c,v)]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(([v,k])=>linha(v,nf(Math.round(k))+' km em linha reta')).join('')}</ul>`);
-    ligaRota(id,()=>abre(id));quadro=null;map.flyTo([c.lat,c.lon],11,{animate:!calm});return}
+  const c=acha(id);if(!c)return;const nova=cidade!==id,v=++vez;cidade=id;if(aba!=='cidades'){aba='cidades';modo()}aperta();via.clearLayers();alvo.clearLayers();abrePainel();
+  if(nova){pontos.clearLayers();mp=[]}atual=null;
+  const levar=`<button class="bt v" data-ir="${esc(id)}">Como chegar</button><button class="bt v" data-lin="trens" data-de="${esc(id)}">Trens daqui</button><button class="bt v" data-lin="onibus" data-de="${esc(id)}">Ônibus daqui</button>`;
+  if(c.x){const l=c.l,ii=l?(l[7]<0?c.i:l[7]):-1,pai=l&&l[7]>=0?LUG[l[7]]:null;
+    const pinta=(w,fim)=>{const at=ATR[ii]||[];mostra(`<button class="volt" data-v="1">← ${regiao?esc(regiao):'Todas as cidades'}</button><h1>${esc(c.n)}</h1><p class="rg">${esc(c.r)}${c.pv&&c.pv!==c.n?', província de '+esc(c.pv):''}</p>${fotoW(w,c.n)}
+    ${w?.t?`<p class="txt res0">${esc(w.t)}</p>`:fim?'':'<p class="txt res0">Buscando informações…</p>'}
+    <dl class="fi">${pai?`<div><dt>Município</dt><dd>Fica em ${esc(pai[0])}</dd></div>`:''}<div><dt>Parte do país</dt><dd>${parte(c.r)}</dd></div>${l&&l[4]?`<div><dt>Tamanho</dt><dd>${l[5]?nf(l[5])+' km² e ':''}${mor(l[4])} moradores</dd></div>`:''}${l&&l[6]?`<div><dt>Altitude</dt><dd>${nf(l[6])} m</dd></div>`:''}</dl>
+    ${botaoRota(id)}${levar}
+    ${at.length?`<h2>O que ver</h2><ul class="lista pt">${at.map((p,i)=>`<li><button data-at="${i}"><i>${i+1}</i><span><b>${esc(p[0])}</b><em>${esc(p[1])}</em></span><small>${perto(reta(c,{lat:p[2],lon:p[3]}))}</small></button></li>`).join('')}</ul>`:''}
+    <h2>Mais perto daqui</h2><ul class="lista">${D.cidades.map(v=>[v,reta(c,v)]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(([v,k])=>linha(v,nf(Math.round(k))+' km em linha reta')).join('')}</ul>
+    <a class="bt v" href="${esc(gmaps(c))}" target="_blank" rel="noopener">Abrir no Google Maps</a>`);ligaRota(id,()=>abre(id));
+      P.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{const p=at[+b.dataset.at];quadro=null;map.flyTo([p[2],p[3]],17,{animate:!calm&&!document.hidden,duration:1.2});lugar({n:p[0],tipoPt:p[1][0].toUpperCase()+p[1].slice(1),lat:p[2],lon:p[3],q:p[4]})})};
+    pinta(c.w,!!c.w);if(nova||!c.w){(ATR.ok?Promise.resolve():(ATRp??=pega('atracoes.json').then(a=>Object.assign(ATR,a,{ok:1})).catch(()=>{}))).then(()=>v===vez&&pinta(c.w,!!c.w));
+      if(!c.w)resumo(l?.[9]||c.n).then(w=>{c.w=w&&(l?.[9]||/ital|comuna|Itália/i.test(w.t))?w:{};if(v===vez){const y=P.scrollTop;pinta(c.w,true);P.scrollTop=y}});
+      quadro=null;map.flyTo([c.lat,c.lon],13.5,{animate:!calm&&!document.hidden,duration:1.4})}
+    if(location.hash)history.replaceState(null,'','#');return}
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  if(nova){L.imageOverlay(`img/w-${id}.jpg`,cx(c.w),{pane:'ruas'}).addTo(ruas);L.imageOverlay(`img/m-${id}.jpg`,cx(c.m),{pane:'ruas',zIndex:2}).addTo(ruas);
+  if(nova){
     c.p.forEach((p,i)=>{const m=L.marker([p.lat,p.lon],{icon:icone('p',p.n,i+1),title:p.n,alt:p.n,zIndexOffset:1000}).addTo(pontos).on('click',()=>foca(i));m.ponto=1;m.i=i;mp.push(m)})}
   mp.forEach(x=>x.getElement()?.classList.remove('on'));
   const vs=(D.viz[id]||[]).map(v=>[by[v],trem(id,v)]).sort((a,b)=>a[1].km-b[1].km);
@@ -253,7 +508,7 @@ function abre(id,ponto){
   ${galeria(id+'/c')}
   <p class="txt res0">${esc(c.z)}</p>
   <dl class="fi"><div><dt>Onde fica</dt><dd>${esc(c.o)}</dd></div><div><dt>Parte do país</dt><dd>${parte(c.r)}</dd></div><div><dt>Tamanho</dt><dd>${nf(c.a)} km²${c.h?` e ${mor(c.h)} moradores, no município inteiro`:', somando as cinco vilas e a costa'}</dd></div></dl>
-  <p class="go"><b>Como chegar:</b> ${esc(c.t)}</p>${botaoRota(id)}
+  <p class="go"><b>Como chegar:</b> ${esc(c.t)}</p>${botaoRota(id)}${levar}
   <h2>Pontos turísticos</h2><p class="txt">Clique para ver as fotos e chegar perto no mapa.</p>
   <ul class="lista pt">${c.p.map((p,i)=>`<li><button data-p="${i}"><i>${i+1}</i><span><b>${esc(p.n)}</b><em>${esc(p.d)}</em></span><small>${perto(reta(c,p))}</small></button></li>`).join('')}</ul>
   <h2>Próximas cidades na linha</h2><ul class="lista">${vs.map(([v,t])=>linha(v,nf(t.km)+' km de trem')).join('')}</ul>
@@ -264,8 +519,8 @@ function abre(id,ponto){
   if(ponto!=null)foca(ponto);else{enquadra(cx(c.m));nomes()}
 }
 function foca(i){
-  const c=by[cidade],p=c.p[i],n=c.p.length;atual=i;quadro=null;dePerto(true);
-  mp.forEach(x=>x.getElement()?.classList.toggle('on',x.i===i));c.p.forEach((q,j)=>q.o?.setZIndex(j===i?9:1));
+  const c=by[cidade],p=c.p[i],n=c.p.length;atual=i;quadro=null;vez++;alvo.clearLayers();abrePainel();
+  mp.forEach(x=>x.getElement()?.classList.toggle('on',x.i===i));
   mostra(`<button class="volt" data-c="${c.id}">← ${esc(c.n)}</button><h1>${esc(p.n)}</h1><p class="rg">${i+1} de ${n} em ${esc(curto(c))}</p>
   ${galeria(c.id+'/'+i)}
   <p class="go">${esc(p.d[0].toUpperCase()+p.d.slice(1))}. Fica a ${perto(reta(c,p))} do centro, em linha reta.</p>
@@ -314,11 +569,19 @@ function vDist(){
     $('#prox').innerHTML=D.cidades.filter(c=>c.id!==de).map(c=>[c,trem(de,c.id)]).filter(x=>x[1]).sort((a,b)=>a[1].km-b[1].km).slice(0,8).map(([c,t])=>linha(c,nf(t.km)+' km')).join('')};
   $('#de').onchange=$('#ate').onchange=f;$('#inv').onclick=()=>{[$('#de').value,$('#ate').value]=[ate,de];f()};f();
 }
-function vai(a){aba=a;aperta();fecha();via.clearLayers();ruas.clearLayers();if(location.hash)history.replaceState(null,'','#');if(a==='rota')vRota();else if(a==='dist')vDist();else{vCidades();inicio()}nomes()}
+function vai(a,fica){aba=a;aperta();fecha();via.clearLayers();if(location.hash)history.replaceState(null,'','#');modo();
+  if(a==='rota')vRota();else if(a==='dist')vDist();else if(a==='chegar'){vChegar();if(!ch.de||!ch.ate)inicio()}else if(a==='trens'||a==='onibus'){vLinhas(a);if(!linhas[a].de)inicio()}else{vCidades();if(!fica){if(regiao)escolheRegiao(regiao);else inicio()}}nomes()}
+/* tela cheia */
+const abrePainel=()=>{if(document.body.classList.contains('cheio'))document.body.classList.add('info')};
+const cheia=v=>{document.body.classList.toggle('cheio',v);document.body.classList.remove('info');$('#tela').textContent=v?'Sair da tela cheia':'Tela cheia';if(v)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen();setTimeout(()=>map.invalidateSize(),80)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cheio'))cheia(false);setTimeout(()=>map.invalidateSize(),80)});
+$('#fecha').onclick=()=>{document.body.classList.remove('info');alvo.clearLayers()};
+
 
 P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.g){const f=b.parentNode.querySelector('.fita'),n=f.children.length,i=Math.round(f.scrollLeft/f.clientWidth)+ +d.g;f.scrollTo({left:(i+n)%n*f.clientWidth,behavior:calm?'auto':'smooth'});return}
   const troca=i=>{[rota[i-1],rota[i]]=[rota[i],rota[i-1]];for(const j of[i-1,i,i+1])if(j>0&&rota[j])rota[j][1]=trem(rota[j-1][0],rota[j][0])?'trem':estrada(acha(rota[j-1][0]),acha(rota[j][0]))?'ônibus':'voo';muda()};
-  if(d.a){poe(d.a);muda();$('#nova').focus()}else if(d.f)grande(d.f,+d.n);else if(d.v)vai('cidades');
+  if(d.r)escolheRegiao(d.r);else if(d.ir){ch={de:'',ate:d.ir};vai('chegar')}else if(d.lin){linhas[d.lin].de=d.de;vai(d.lin)}else if(d.dest)irPara(d.dde,d.dest);
+  else if(d.a){poe(d.a);muda();$('#nova').focus()}else if(d.f)grande(d.f,+d.n);else if(d.v)vai('cidades');
   else if(d.c)abre(d.c,d.i!=null?+d.i:null);else if(d.p!=null)foca(+d.p);
   else if(d.s!=null)troca(+d.s);else if(d.b!=null)troca(+d.b+1);
   else if(d.x!=null){rota.splice(+d.x,1);muda()}});
@@ -327,18 +590,17 @@ P.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.parentNode.cl
 P.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=+(m.dataset.t||0)+1,u=m.src.split('?')[0];m.dataset.t=n;if(n<4)setTimeout(()=>m.src=u+'?t='+n,n*900);else if(m.nextElementSibling)m.nextElementSibling.textContent='A foto não abriu. Confira a internet.'},true);
 P.addEventListener('scroll',e=>{const f=e.target;if(f.matches?.('.fita')){const s=f.parentNode.querySelector('.conta span');if(s)s.textContent=Math.round(f.scrollLeft/f.clientWidth)+1}},true);
 P.addEventListener('change',e=>{const m=e.target.dataset.m;if(m!=null){rota[m][1]=e.target.value;muda();$('#modo-'+m)?.focus()}});
-for(const k of['cidades','rota','dist'])$('#t-'+k).onclick=()=>vai(k);
-const Volta=L.Control.extend({onAdd(){const b=L.DomUtil.create('button','volta');b.textContent='Itália inteira';L.DomEvent.disableClickPropagation(b);b.onclick=()=>vai('cidades');return b}});new Volta({position:'topleft'}).addTo(map);
+for(const k of ABAS)$('#t-'+k).onclick=()=>{if(k==='cidades'&&aba==='cidades'&&!cidade)regiao='';if(k===aba&&linhas[k])linhas[k].de='';vai(k)};
+const Volta=L.Control.extend({onAdd(){const d=L.DomUtil.create('div'),b=L.DomUtil.create('button','bmapa',d),f=L.DomUtil.create('button','bmapa',d);b.textContent='Itália inteira';f.textContent='Tela cheia';f.id='tela';L.DomEvent.disableClickPropagation(d);b.onclick=()=>{regiao='';if(aba==='cidades')vai('cidades');else inicio()};f.onclick=()=>cheia(!document.body.classList.contains('cheio'));return d}});new Volta({position:'topleft'}).addTo(map);
 
 const pega=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json').catch(()=>[])]).then(([d,f,e,l])=>{
-  D=d;FT=f;LUG=l;if(e){EST={pt:{},viz:{}};for(const [a,b,k,g] of e){EST.pt[a]=g[0];EST.pt[b]=g.at(-1);(EST.viz[a]??=[]).push([b,k,g,false]);(EST.viz[b]??=[]).push([a,k,g,true])}}
+Promise.all([pega('dados.json'),pega('fotos.json').catch(()=>({})),pega('estradas.json').catch(()=>null),pega('lugares.json'),pega('regioes.json')]).then(async([d,f,e,l,g])=>{
+  D=d;FT=f;LUG=l;REG=g;LUG.forEach((l,i)=>LI[lid(l)]=i);for(const [k,v] of Object.entries(REG.cid))v.forEach(i=>FEAT[i]??=k);if(e){EST={pt:{},viz:{}};for(const [a,b,k,g] of e){EST.pt[a]=g[0];EST.pt[b]=g.at(-1);(EST.viz[a]??=[]).push([b,k,g,false]);(EST.viz[b]??=[]).push([a,k,g,true])}}
   for(const c of D.cidades)by[c.id]=c;
   for(const e of D.trilhos){(viz[e.a]??=[]).push([e.b,e]);(viz[e.b]??=[]).push([e.a,e])}
   let s={};try{s=JSON.parse(localStorage.getItem('mapa-italia'))||{}}catch{}
   rota=Array.isArray(s.rota)&&s.rota.every(r=>Array.isArray(r)&&acha(r[0]))?s.rota:[];calc=s.calc!==false;if(by[s.de])de=s.de;if(by[s.ate])ate=s.ate;
-  for(const e of D.trilhos){L.polyline(e.g,{pane:'trilho',color:'#10303b',weight:e.t?5.5:4,opacity:.75,interactive:false}).addTo(trilhos);L.polyline(e.g,{pane:'trilho',color:'#ffd23f',weight:e.t?3:1.8,interactive:false,dashArray:e.t?null:'6 4'}).addTo(trilhos)}
-  pinos();const h=location.hash.slice(1);if(by[h])abre(h);else vCidades();
+  pinos();ligaMapa();const h=location.hash.slice(1);if(by[h])abre(h);else vCidades();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(by[h]&&h!==cidade)abre(h)});
   document.fonts?.ready.then(nomes);
 }).catch(e=>{console.error(e);const c=$('#carga');if(c)c.textContent='O mapa não carregou. Recarregue a página para tentar de novo.'});
